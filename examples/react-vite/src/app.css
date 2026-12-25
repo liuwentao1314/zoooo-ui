@@ -1,0 +1,45 @@
+body {
+  margin: 0; color: #202629; background: #f6f5f0;
+  font: 500 15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.mast, main { width: min(1120px, 90%); margin: auto; display: flex; align-items: center }
+.mast { height: 86px; justify-content: space-between; border-bottom: 1px solid #1e32451f }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 810; letter-spacing: -.8px }
+.brand span {
+  width: 33px; height: 33px; display: grid; place-items: center; color: white; background: #215cef;
+  transform: rotate(-7deg); border-radius: 11px; font: italic 900 22px/1 Helvetica, sans-serif;
+}
+.stack { color: #616761; font-size: 13px; letter-spacing: .1px }
+.stack b { padding: 0 6px; color: #9da39c }
+main { box-sizing: border-box; min-height: calc(100svh - 87px); padding: 68px 0 92px; gap: clamp(36px,6vw,94px) }
+.postcard {
+  min-width: 0; flex: 1; margin: 0; background: #fffefa; padding: clamp(12px,1.55vw,22px);
+  transform: rotate(-2deg); box-shadow: 0 2px 4px #312a2014, 0 20px 42px -16px #3b2b1552;
+}
+.postcard svg { display: block; width: 100%; height: auto }
+figcaption { display: flex; justify-content: space-between; align-items: center; padding: 3.3% 1% .4% }
+figcaption strong { font: italic 700 clamp(30px,3.7vw,48px)/1 Georgia, serif; letter-spacing: -2px; color: #153457 }
+figcaption span { color: #153457; text-align: right; font: bold clamp(8px,.8vw,11px)/1.6 system-ui,sans-serif; letter-spacing: .15em }
+figcaption small { display: block; font-size: .9em; color: #5e7383; font-weight: 500 }
+.editor {
+  flex: 0 0 clamp(304px,29vw,354px); border-radius: 28px; padding: clamp(22px,2.3vw,32px);
+  box-sizing: border-box; background: white; box-shadow: 0 4px 26px #243e3910;
+}
+h1 { margin: 0 0 24px; font-size: 26px; font-weight: 720; letter-spacing: -.04em }
+.palette { padding-bottom: 16px }
+.palette > div:first-child, .row { display: flex; align-items: center; justify-content: space-between }
+.palette > div:first-child span { color: #777d83; font-size: 13px }
+.palette [role=radiogroup] { justify-content: flex-start; padding: 18px 4px 8px; gap: 20px }
+.swatch { display: block; aspect-ratio: 1 }
+.row { min-height: 56px; border-top: 1px solid #eef0ee }
+.actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; margin-top: 24px }
+.notices { position: fixed; top: 22px; left: 50%; translate: -50% 0; z-index: 1; pointer-events: none; width: max-content; max-width: 90% }
+@media(max-width: 820px) {
+  .mast { height: 68px } .stack { font-size: 11px } .stack b { padding: 0 1px }
+  .brand { font-size: 18px; gap: 7px } .brand span { width: 29px; height: 29px }
+  main { flex-direction: column; min-height: auto; width: min(500px,89%); gap: 34px; padding: 40px 0 }
+  .postcard, .editor { flex: none; width: 100%; box-sizing: border-box }
+  h1 { font-size: 23px; margin-bottom: 16px }
+  .row { min-height: 50px }
+  .actions { margin-top: 16px }
+}

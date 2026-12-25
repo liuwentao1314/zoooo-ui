@@ -1,0 +1,25 @@
+{
+  "name": "@zoooo/react",
+  "version": "0.0.0-test.1",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "19.2.x",
+    "react-dom": "19.2.x"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./glass": "./dist/glass.js",
+    "./button.css": "./dist/button.css",
+    "./glass.css": "./dist/glass.css",
+    "./dialog": "./dist/dialog.js",
+    "./dialog.css": "./dist/dialog.css",
+    "./protocol": "./dist/protocol.js"
+  }
+}

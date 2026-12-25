@@ -1,0 +1,30 @@
+{
+  "name": "@zoooo/cli",
+  "version": "0.1.0",
+  "description": "Zoooo UI for React and Unreal Engine",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "zoooo-ui": "tools/cli/zoooo.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuwentao1314/zoooo-ui.git"
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  },
+  "bundleDependencies": [
+    "typescript"
+  ],
+  "scripts": {
+    "cli": "node tools/cli/zoooo.mjs",
+    "cli:pack": "node tools/cli/pack.mjs",
+    "test": "node --test tests/*.test.mjs && python3 -B tests/unreal_ts.py",
+    "unreal:verify-ts": "python3 -B tools/unreal/verify_ts.py"
+  }
+}

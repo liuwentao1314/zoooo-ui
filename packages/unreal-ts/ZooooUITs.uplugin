@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.0.0-test.1",
+  "FriendlyName": "Zoooo UI TypeScript",
+  "Category": "UI",
+  "EnabledByDefault": false,
+  "CanContainContent": true,
+  "Plugins": [
+    { "Name": "ZooooUI", "Enabled": true },
+    { "Name": "Puerts", "Enabled": true }
+  ],
+  "Modules": [{ "Name": "ZooooUITs", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

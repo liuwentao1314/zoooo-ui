@@ -1,0 +1,70 @@
+button.zui-action {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  width: var(--zui-action-button-width);
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--zui-action-button-radius);
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font: 600 14px/21px Poppins, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  --ink: #1b1b20;
+  --paper: white;
+  --wash: rgb(27 27 32 / 10%);
+}
+.zui-action[data-theme=dark], [data-zui-theme=dark] .zui-action:not([data-theme=light]) {
+  --ink: white; --paper: #1b1b20; --wash: rgb(255 255 255 / 16%);
+}
+.zui-action[data-stretch] { width: 100%; }
+button.zui-action > span {
+  display: grid;
+  box-sizing: border-box;
+  place-content: center;
+  min-width: 0; white-space: normal;
+  border-radius: inherit;
+  padding: 9px 14px;
+  min-height: var(--zui-action-button-height);
+  color: var(--paper);
+  background: var(--ink);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.zui-action[data-tone=secondary] > span { color: var(--ink); background: var(--wash); }
+.zui-action[data-tone=destructive] > span { color: white; background: #c6313c; }
+.zui-action[data-held]:enabled > span {
+  transform: scale(var(--zui-action-button-pressed-primary-face-scale));
+}
+.zui-action:disabled { cursor:not-allowed }
+button.zui-action:disabled > span {background:#e2e3e6;color:#73757c}
+.zui-action:focus-visible { outline: 2px solid #0090ff; outline-offset: 3px; }
+@media (forced-colors: active) { .zui-action > span { border: 1px solid ButtonText; } }
+
+/* Playground · review/actions.css. The hit box never scales. */
+.zui-pair {
+  position:relative; display:grid; box-sizing:border-box;
+  grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--zui-action-button-gap); row-gap:10px;
+  width:min(361px,calc(100% - 32px)); padding:20px; border-radius:20px;
+  background:#fffffff2; color:#1b1b20;
+}
+.zui-pair[data-zui-theme=dark] {background:#202332;color:white}
+.zui-pair[data-zui-theme=dark] button:disabled>span {background:#3d414f;color:#a5adc1}
+.zui-pair[data-stack] {grid-template-columns:minmax(0,1fr)}
+.zui-pair button.zui-action {position:relative}
+.zui-pair button.zui-action > .zui-probe {position:absolute;visibility:hidden;width:max-content;white-space:nowrap}
+.zui-pair[data-pressed] button.zui-action[data-tone=primary] > span {transform:scale(.97)}
+.zui-pair[data-hit] {padding-block:42px}
+.zui-pair[data-hit] button {outline:1.5px dashed #0090ff;outline-offset:-1px}
+.zui-pair[data-hit] button::before {
+  content:var(--zui-hit); position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);
+  white-space:nowrap;font:600 12px/18px Poppins,sans-serif;color:inherit;
+}
+.zui-pair[data-hit]::after {
+  content:"↔ 13 px";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  font:600 12px Poppins,sans-serif;
+}

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "lib": ["ES2020"],
+    "types": [],
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": "../../Content/JavaScript/ZooooUI",
+    "paths": {
+      "@zoooo/ue": ["../../Plugins/ZooooUITs/Typing/index.d.ts"]
+    }
+  },
+  "include": ["**/*.ts"]
+}

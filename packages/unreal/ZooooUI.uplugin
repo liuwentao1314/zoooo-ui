@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.0.0-test.1",
+  "FriendlyName": "Zoooo UI",
+  "Description": "Standalone Slate host and packaged script probe",
+  "Category": "UI",
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "ZooooUIRuntime", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [{ "Name": "Puerts", "Enabled": true }]
+}

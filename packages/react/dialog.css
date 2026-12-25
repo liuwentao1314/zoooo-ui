@@ -1,0 +1,68 @@
+/* Adapted from Playground, .sample-dialog and .dialog-card. */
+dialog.zui-dialog {
+  --focus:#0090ff; box-sizing:border-box; padding:0; margin:auto; border:0; color:#1b1b20;
+  width:min(var(--zui-confirmation-max-width),calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px);
+  overflow:auto; overscroll-behavior:contain; border-radius:var(--zui-confirmation-radius);
+  background:transparent; font:600 14px/1.5 Poppins,sans-serif;
+  transition:opacity 145ms ease-in,transform 145ms ease-in;
+}
+.zui-dialog * {box-sizing:border-box}
+.zui-dialog[data-exit] {opacity:0;transform:scale(.96)}
+.zui-dialog::backdrop {background:rgb(22 25 39 / 16%)}
+dialog.zui-dialog[data-inline] {
+  grid-area:1/1; position:relative; place-self:stretch; width:auto; height:auto; max-height:none;
+  margin:0; padding:0 clamp(20px,6.8649886%,60px); border-radius:0; transition:none;
+}
+dialog.zui-dialog[data-inline][open] {display:grid;place-items:center}
+.zui-dialog-card {position:relative;width:min(369px,100%);border-radius:34px;transform-origin:center}
+.zui-dialog[data-inline] .zui-dialog-card {inset:-.5px auto auto -.5px}
+@keyframes zui-settle {from{transform:translateY(8px) scale(.96)}to{transform:none}}
+@keyframes zui-appear {from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .zui-dialog[open][data-inline] .zui-dialog-card > [data-surface] {animation:zui-settle .32s cubic-bezier(.22,1.4,.36,1) both,zui-appear 145ms ease-out both}
+}
+.zui-dialog .zui-solid {border-radius:inherit;background:#fffffff2;color:#1b1b20}
+.zui-dialog[data-zui-theme=dark] [data-surface=solid] {background:#202332;color:#fff}
+.zui-dialog:not([data-inline]) [data-surface=liquid] {overflow:clip}
+.zui-dialog [data-surface=liquid] .zui-body {border-radius:inherit;background:#ffffff50}
+.zui-dialog [data-surface=liquid][data-tint=dark] .zui-body {background:#11152a24}
+.zui-dialog [data-surface=fallback] {background:#222438;color:#fff}
+.zui-dialog [data-surface=glass] {--focus:#fff;position:relative}
+.zui-dialog [data-surface=glass]:not([data-live-blur]) {background:rgb(25 28 39 / 82%)}
+.zui-dialog [data-surface=glass][data-tint=dark]:not([data-live-blur]) {background:rgb(8 10 17 / 8%)}
+.zui-dialog [data-surface=glass]::after{content:"";position:absolute;z-index:1;inset:0;padding:1px;border-radius:inherit;corner-shape:inherit;background:linear-gradient(145deg,rgb(255 255 255 / 64%),transparent 33% 63%,rgb(255 255 255 / 48%));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.zui-body {display:grid;gap:20px;padding:var(--zui-confirmation-padding);overflow-wrap:anywhere}
+.zui-dialog-head {display:flex;justify-content:space-between;align-items:flex-start}
+.zui-artwork {position:relative;width:46px;height:46px;overflow:hidden}
+.zui-artwork img {position:absolute;top:-3.57%;left:-197.94%;width:385.11%;height:288.83%}
+.zui-artwork img[data-connection] {top:-6.45%;left:-105.16%;width:404.52%;height:404.52%}
+.zui-dialog-copy {display:grid;gap:8px;min-width:0;font:500 14px/1.2 Poppins,sans-serif}
+.zui-dialog-copy :is(h2,p) {margin:0}
+.zui-dialog-copy h2 {font:600 20px/1.4 Poppins,sans-serif}
+.zui-dialog-copy:lang(zh-CN) {line-height:1.4}
+.zui-dialog-copy h2:lang(zh-CN) {line-height:1.6;text-wrap:balance}
+.zui-close {
+  position:relative;cursor:pointer;border:0;padding:0;border-radius:40px;
+  width:32px;height:32px;background:#fffc;color:#1b1b20;touch-action:manipulation
+}
+.zui-close::before,.zui-close::after {content:"";position:absolute;top:50%;left:50%;width:14.088px;height:2px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.zui-close::after {transform:translate(-50%,-50%) rotate(-45deg)}
+.zui-close:active {filter:brightness(.9)}
+.zui-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--zui-action-button-gap)}
+.zui-actions[data-stack] {grid-template-columns:minmax(0,1fr);gap:10px}
+.zui-dialog button.zui-action>span {padding:6px 4px}
+.zui-dialog button.zui-action[data-tone=secondary]>span {color:#1b1b20;background:#1b1b201a}
+.zui-dialog button.zui-action[data-tone=primary]>span {background:#1b1b20;color:#fff}
+.zui-dialog [data-surface=liquid][data-tint=light] .zui-action[data-tone=secondary]>span {background:#ffffff87}
+.zui-dialog[data-zui-theme=dark] :is(.zui-close,.zui-action[data-tone=secondary]>span),
+.zui-dialog :is([data-surface=glass],[data-surface=fallback]) :is(.zui-close,.zui-action[data-tone=secondary]>span) {color:white;background:rgb(246 247 248 / 10%)}
+.zui-dialog[data-zui-theme=dark] .zui-action[data-tone=primary]>span,
+.zui-dialog :is([data-surface=glass],[data-surface=fallback]) .zui-action[data-tone=primary]>span {color:#1b1b20;background:#ffffffe5}
+.zui-dialog button:disabled {opacity:.6;cursor:not-allowed}
+.zui-dialog button:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:360px){.zui-actions{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(prefers-reduced-motion:reduce){dialog.zui-dialog{transition:none}}
+
+.zui-dialog:not([data-inline]) .zui-dialog-copy h2{line-height:32px}
+.zui-dialog[data-inline] .zui-dialog-card {align-self:safe center}
+@media (max-height:402px) {dialog.zui-dialog[data-inline]{max-height:100dvh;align-self:center;height:100%}}

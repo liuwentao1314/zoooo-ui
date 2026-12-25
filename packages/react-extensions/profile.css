@@ -1,0 +1,85 @@
+/* Local selectors for the original phone layers and pass card. */
+.zx-phone-art{position:relative;display:block;width:54px;height:79px}
+.zx-phone-art>*{position:absolute}
+.zx-phone-frame{top:.21px;left:3.5px}
+.zx-phone-edge{top:.31px;left:4.57px}
+.zx-phone-screen{top:1.8px;left:5.95px}
+.zx-phone-display{top:1.8px;left:5.95px;width:44.088px;height:74.54px;-webkit-mask:var(--phone-mask) no-repeat;mask:var(--phone-mask) no-repeat}
+.zx-phone-wallpaper,.zx-phone-clock{position:absolute;display:block;overflow:hidden}
+.zx-phone-wallpaper{inset:21.35px auto auto -15.26px;width:60.963px;height:91.845px;rotate:17.18deg}
+.zx-phone-wallpaper img{width:100%;height:115.47%;margin-top:.62px}
+.zx-phone-clock{inset:-2.55px auto auto -3.68px;width:52px;height:38px;rotate:10.13deg}
+.zx-phone-clock img{width:100%;height:100%;object-fit:cover}
+.zx-profile-portrait{position:relative;width:142px;height:200px;overflow:hidden;background:#f6f5f4;border-radius:17px 14px 19px 16px}
+.zx-profile>.zx-profile-portrait{position:absolute;inset:24px auto auto 24px}
+.zx-profile-portrait img{position:absolute;max-width:none;left:-2.05%;top:5.42%;width:95.2%;height:142.58%}
+.zx-profile-stars{position:absolute;top:0;left:0;pointer-events:none}
+.zx-profile-stars span{position:absolute;width:99px;height:99px;left:-49px;top:-20px;overflow:hidden}
+.zx-profile-stars span+span{width:49px;height:49px;left:35px;top:-23.5px}
+.zx-profile-stars img{position:absolute;max-width:none;width:679.65%;height:453.1%;left:-154.26%;top:-46.64%}
+.zx-profile-label{position:absolute;top:31px;left:190px}
+.zx-profile-name{position:relative;width:214px;height:120px;color:#401b20;font:400 69px/59px Just Another Hand,PingFang SC,cursive}
+.zx-profile>.zx-profile-name{position:absolute;top:55px;left:184px}
+.zx-profile-name-display{position:relative;isolation:isolate;padding:7px 4px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.zx-profile-name-display:before{content:"";position:absolute;inset:1px 0 6px;max-height:112px;z-index:-1;border-radius:12px;background:#1b1b2014;opacity:0}
+.zx-profile-name[data-editing] .zx-profile-name-display:before{opacity:1}
+.zx-profile-edit,.zx-profile-copy{display:grid;place-items:center;flex:none;padding:0;border:0;background:transparent}
+.zx-profile-edit{display:inline-grid;width:28px;height:28px;margin-inline-start:4px;vertical-align:bottom;margin-bottom:7px}
+.zx-profile-name-field{position:relative;inset-block-start:-.106875em}
+.zx-profile-name-field:focus{outline:none}
+.zx-profile-name-field:empty:before{content:"​"}
+.zx-profile-identity{width:max-content;min-width:111px}
+.zx-profile>.zx-profile-identity{position:absolute;right:25px;bottom:30px}
+.zx-profile-identity>img{width:111px;height:26px}
+.zx-profile-id-row{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:18px;margin-top:3px;white-space:nowrap}
+.zx-profile-copy{width:14px;height:18px;position:relative}
+.zx-profile-copy:before{content:"";position:absolute;inset:-6px -3px}
+.zx-profile-avatar-action{position:relative;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 10px 28px #392a2617}
+.zx-profile>.zx-profile-avatar-action{position:absolute;left:138px;bottom:15px}
+.zx-profile-avatar-action img{grid-area:1 / 1;width:24px;height:24px}
+.zx-profile-avatar-action .zx-profile-spinner{opacity:0}
+.zx-profile-avatar-action[data-state=loading]>img:first-child{opacity:0}
+.zx-profile-avatar-action[data-state=loading] .zx-profile-spinner{opacity:1}
+.zx-profile-avatar-badge{position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-radius:50%;background:var(--z-alert);scale:.7;opacity:0}
+.zx-profile-avatar-action[data-state=ready] .zx-profile-avatar-badge{scale:1;opacity:1}
+.zx-phone, .zx-profile-avatar, .zx-profile button {
+  position:relative; border:0; padding:0; background:transparent; font:inherit; color:inherit;
+  cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent
+}
+.zx-phone:not([hidden]), .zx-profile-avatar:not([hidden]) {display:grid; place-content:center}
+.zx-phone, .zx-profile-avatar {color:#1b1b20; border-radius:8px}
+.zx-phone img, .zx-profile-avatar img, .zx-profile img {display:block; max-width:none; pointer-events:none}
+.zx-phone:focus-visible, .zx-profile-avatar:focus-visible, .zx-profile button:focus-visible {outline:2px solid currentColor; outline-offset:3px}
+.zx-phone:active, .zx-profile-avatar:active, .zx-profile button:active {scale:.97}
+.zx-phone-placeholder {font-size:13px; border:2px solid; border-radius:8px; width:48px; height:76px; display:grid; place-items:center}
+.zx-profile-avatar {box-sizing:content-box; width:48px; height:48px; margin:-2px; border:2px solid white; border-radius:50%; background:#fff4f4; overflow:hidden}
+.zx-profile-avatar img {position:absolute; left:calc(50% + 2.71px); top:calc(50% + 34.84px); translate:-50% -50%; width:68.798px; height:122.323px; object-fit:cover}
+.zx-profile-layer {will-change:opacity; position:absolute; z-index:2; inset:0; display:grid; grid-template-columns:minmax(0,1fr); place-items:center; overflow:hidden; background:#0003}
+.zx-profile {
+  will-change:transform; position:relative; width:424px; height:248px; background:center/100% 100% no-repeat;
+  color:#401800; font:400 12px/1.2 Poppins,sans-serif; outline:none; scale:var(--user-card-scale,1)
+}
+.zx-profile:not([data-art]) {background-color:white; border-radius:32px}
+.zx-profile .zx-profile-edit, .zx-profile .zx-profile-copy {color:inherit}
+.zx-profile .zx-profile-edit:not(:has(img)) {font-size:16px}
+.zx-profile .zx-profile-avatar-action {background:#fff; font-size:20px}
+.zx-profile-avatar-badge {--z-alert:#ff355d}
+.zx-profile-avatar[data-tone=dark] {border-color:#2b2729; background:#44373d}
+.zx-phone[data-tone=dark] .zx-phone-screen, .zx-phone[data-tone=dark] .zx-phone-clock {filter:invert(1)}
+.zx-profile-layer[data-tone=dark] .zx-profile {background-color:#30272c; color:#ffe8ce}
+.zx-profile-layer[data-tone=dark] .zx-profile-name {color:#fff2de}
+.zx-profile-layer[data-tone=dark] .zx-profile-portrait {background:#493e42}
+.zx-profile-layer[data-tone=dark] .zx-profile-name-display:before {background:#ffffff24}
+.zx-profile-layer[data-tone=dark] :is(.zx-profile-edit,.zx-profile-identity) img {filter:brightness(0) invert(1)}
+@media(prefers-reduced-motion:no-preference) {
+  .zx-profile-layer {animation:zx-card-fade 145ms ease-out}
+  .zx-profile-layer[data-closing] {animation:zx-card-dismiss 145ms ease-in 175ms both; pointer-events:none}
+  .zx-profile-layer[data-closing] .zx-profile {animation:zx-card-leave 320ms cubic-bezier(.22,1.4,.36,1) reverse both}
+  .zx-profile-avatar-badge {transition:opacity 145ms ease-out,scale 215ms cubic-bezier(.2,.76,.24,1.12)}
+  .zx-profile-avatar-action[data-state=loading] .zx-profile-spinner {animation:zx-card-spin 1s linear infinite}
+  .zx-profile-name-display:before,.zx-profile-avatar-action img {transition:opacity 145ms ease-out}
+}
+@keyframes zx-card-spin {to{rotate:360deg}}
+@keyframes zx-card-fade {from{opacity:0}to{opacity:1}}
+@keyframes zx-card-dismiss {to{opacity:0}}
+@keyframes zx-card-leave {from{transform:translateY(8px) scale(.96)}to{transform:none}}

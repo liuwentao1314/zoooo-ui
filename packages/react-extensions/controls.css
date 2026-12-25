@@ -1,0 +1,79 @@
+/* Isolated Web styles adapted from the original button, gallery and party specimens. */
+.zx-home-primary-button {position:relative;display:inline-flex;grid-area:1 / 1;align-items:center;justify-content:center;gap:4px;min-width:104px;min-height:44px;padding:8px 12px;border:0;border-radius:31px;background:transparent;color:#fffc;font:600 16px/1.5 Poppins,sans-serif;white-space:nowrap;-webkit-user-select:none;user-select:none;--focus: #ffffff}
+.zx-home-primary-button:before {content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:linear-gradient(145deg,rgb(255 255 255 / 37%),transparent 43% 58%,rgb(255 255 255 / 34%));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.zx-home-primary-icon {position:relative;flex:none;width:28px;height:28px;pointer-events:none}
+.zx-home-primary-icon img {position:absolute;top:-70.63%;left:-68.14%}
+.zx-dialog-artwork {position:relative;width:46px;height:46px;overflow:hidden}
+.zx-dialog-artwork img {position:absolute;top:-3.57%;left:-197.94%;width:385.11%;height:288.83%}
+.zx-dialog-artwork[data-artwork=connection-lost] img {top:-6.45%;left:-105.16%;width:404.52%;height:404.52%}
+.zx-album-sample-options {display:flex;justify-content:center;gap:16px;padding:12px 8px 8px}
+.zx-party-tabs {display:flex;align-items:center;min-width:0;gap:24px;min-height:32px;overflow-x:auto;scrollbar-width:none}
+.zx-party-tab {flex:none;min-height:28px;padding:0;border:0;background:transparent;color:#5f5f62;opacity:.73;white-space:nowrap;font:600 16px/1.4 Poppins,system-ui,sans-serif}
+.zx-party-tab:focus-visible {outline-offset:-2px;border-radius:4px}
+.zx-party-tab[aria-selected=true] {color:#1b1b20;opacity:1;font-size:20px}
+.zx-party-room-card {display:grid;align-content:start;width:100%;min-width:0;padding:0;border:0;border-radius:12px;background:#f3f2f2;color:#1b1b20;text-align:start;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
+.zx-party-room-card:focus-visible {outline-offset:-2px}
+.zx-party-room-cover {display:block;position:relative;height:96px;overflow:hidden;border-radius:12px;color:#fff;background:#282923}
+.zx-party-cover-art {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.zx-party-cover-stats {position:absolute;inset:8px 8px auto;display:flex;align-items:start;justify-content:space-between;gap:4px}
+.zx-party-badge {display:inline-flex;align-items:center;padding:4px 8px;border-radius:11px;background:#dedee0;color:#1b1b20;font:600 12px/14px Poppins,system-ui,sans-serif;white-space:nowrap}
+.zx-party-badge[data-status=waiting] {background:#6BF26E;color:#0B290C}
+.zx-party-badge[data-status=playing] {background:#FDC651;color:#2A1F08}
+.zx-party-badge[data-status=created] {background:#74C7FF;color:#102A3D}
+.zx-party-badge[data-status=invites] {background:#FFACD2;color:#3B182A}
+.zx-party-badge[data-status=private] {border-radius:5px;padding:3px 6px;color:#fff;background:#ffffff52;font-size:11px}
+.zx-party-capacity {display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 6px;border-radius:6px;background:#0009;color:#dddfe5;font:500 12px/14px Poppins,system-ui,sans-serif;white-space:nowrap}
+.zx-party-cover-title {position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;background:linear-gradient(transparent,#000);font:700 14px/1.2 Party Poppins,Poppins,system-ui,sans-serif}
+.zx-party-signal {display:inline-flex;align-items:end;gap:2.2px;color:#00BF6F;white-space:nowrap}
+.zx-party-signal i {width:2.2px;height:9px;border-radius:.5px;background:currentColor}
+.zx-party-signal i:nth-child(2) {height:7.2px}
+.zx-party-signal i:nth-child(3) {height:5.4px}
+.zx-party-signal[data-weaker] {color:#ffbf4c}
+.zx-party-signal[data-weaker] i:last-child {opacity:.28}
+.zx-party-room-details {display:grid;align-content:start;gap:6px;min-height:55px;padding:8px}
+.zx-party-room-name {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:700 14px/1.2 Party Poppins,Poppins,system-ui,sans-serif}
+.zx-party-room-host {display:flex;align-items:center;gap:4px;font:500 12px/14px Poppins,system-ui,sans-serif}
+.zx-party-host-portrait {display:block;position:relative;flex:none;width:16px;height:16px;overflow:hidden;border-radius:50%}
+.zx-party-host-portrait img {display:block;width:100%;height:100%;object-fit:cover}
+.zx-party-host-portrait[data-crop=portrait] img {position:absolute;left:-293.49%;top:-147.96%;width:693.65%;height:387.13%}
+.zx-party-countdown {position:absolute;inset:0;display:grid;place-content:center;gap:2px;border-radius:inherit;text-align:center;background:#00000085;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.zx-party-countdown-time {color:#fff;font:700 42px/1.1 Party Poppins,Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.zx-party-countdown-caption {font-size:12px}
+.zx-party-action {display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:0;border-radius:99px;background:#ececec;color:#1b1b20;white-space:nowrap;font:600 12px/1.4 Poppins,system-ui,sans-serif}
+.zx-party-action img {display:block}
+.zx-party-action[data-action=history] {min-height:25px;padding-inline:10px 4px;color:#494950}
+.zx-party-action[data-action=back] {width:32px;height:32px}
+.zx-party-action[data-action=back] img {scale:-1 1}
+.zx-party-action[data-action=close] {width:42px;height:42px;background:transparent}
+.zx-party-action[data-action=create] {min-width:102px;min-height:44px;gap:4px;padding-inline:14px;background:#1b1b20;color:#fff;font:500 14px/1.4 Poppins,system-ui,sans-serif}
+.zx-party-create-plus {display:grid;place-items:center;width:8px;height:8px}
+.zx-party-create-plus:before,.zx-party-create-plus:after {content:"";grid-area:1 / 1;width:8px;height:2px;border-radius:1px;background:currentColor}
+.zx-party-create-plus:after {rotate:90deg}
+.zx-selection-ring {position:relative;width:min(62px,28%);aspect-ratio:1;align-self:center;padding:0;border:0;border-radius:16px;background:none;touch-action:pan-x pan-y;outline-offset:6px}
+.zx-selection-ring:after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 transparent;transition:box-shadow .12s ease-out}
+.zx-selection-ring[data-selected=true]:after {box-shadow:0 0 0 4px var(--zx-selection-color,#00BF6F);transition:box-shadow 215ms cubic-bezier(.2,.76,.24,1.12)}
+.zx-selection-ring-content {display:block;overflow:hidden;border-radius:inherit;background:var(--zx-surface,#f6f7f8);transition:scale 185ms cubic-bezier(.22,1.4,.36,1)}
+.zx-selection-ring:active .zx-selection-ring-content {scale:.965}
+
+.zx-selection-ring-content img {display:block;width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
+.zx-selection-ring.zx-thumbnail {display:block;width:100%}
+.zx-dialog-artwork:not([data-artwork]) img {inset:0;width:100%;height:100%;object-fit:contain}
+.zx-home-primary-icon {display:grid;place-items:center}
+.zx-home-primary-icon img:not([data-sprite]) {position:static;width:100%;height:100%;object-fit:contain}
+.zx-home-primary-button[data-tone=dark] {background:#191d3199;color:white}
+.zx-process-close[data-tone=dark],.zx-icon[data-tone=dark]:not([data-icon=remove]) {background:#ffffff20;color:#fff}
+.zx-party-tabs[data-tone=dark] .zx-party-tab {color:#dae1f1}
+.zx-party-tabs[data-tone=dark] .zx-party-tab[aria-selected=true] {color:white}
+.zx-party-room-card[data-tone=dark] {color:white;background:#242634}
+.zx-party-badge[data-tone=dark][data-status=recent] {background:#404359;color:white}
+.zx-party-action[data-tone=dark][data-action=create] {color:#202332;background:white}
+.zx-party-action[data-tone=dark]:not([data-action=create]) {color:white;background:#34394b}
+.zx-party-action[data-tone=dark] img {filter:brightness(0) invert(1)}
+:is(.zx-selection-ring,.zx-album-sample-options)[data-tone=dark] {--zx-selection-color:#5bffc0}
+:is(.zx-selection-ring,.zx-icon,.zx-avatar,.zx-home-primary-button,.zx-party-tab,.zx-party-action,.zx-party-room-card,[class^=zx-party-]) {box-sizing:border-box}
+button:is(.zx-selection-ring,.zx-icon,.zx-home-primary-button,.zx-party-tab,.zx-party-action,.zx-party-room-card) {cursor:pointer}
+:is(.zx-icon,.zx-home-primary-button,.zx-party-tab,.zx-party-action,.zx-party-room-card):enabled:active {scale:.97}
+@media(prefers-reduced-motion:reduce){
+  .zx-selection-ring::after,.zx-selection-ring-content {transition:none}
+  .zx-selection-ring:active .zx-selection-ring-content {scale:none}
+}

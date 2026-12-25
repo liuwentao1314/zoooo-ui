@@ -1,0 +1,21 @@
+{
+  "name": "@zoooo/react-extensions",
+  "version": "0.0.0-test.1",
+  "type": "module",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./styles.css": "./dist/styles.css",
+    "./photos": "./dist/photos.js",
+    "./three": "./dist/three.js"
+  },
+  "peerDependenciesMeta": { "three": { "optional": true } },
+  "peerDependencies": {
+    "three": "0.183.x",
+    "react": "19.2.x",
+    "@zoooo/react": "0.0.0-test.1"
+  }
+}
