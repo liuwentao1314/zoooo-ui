@@ -1,0 +1,28 @@
+{
+  "name": "zoooo-ui-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "@zoooo/react": "https://github.com/liuwentao1314/zoooo-ui/releases/download/v0.1.0/zoooo-react.tgz",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "lucide-react": "0.577.0",
+    "@fontsource-variable/manrope": "5.2.8",
+    "prismjs": "1.30.0"
+  },
+  "devDependencies": {
+    "@types/prismjs": "1.26.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.2.3",
+    "vite": "7.3.7",
+    "typescript": "5.9.3",
+    "playwright-core": "1.66.0"
+  }
+}
