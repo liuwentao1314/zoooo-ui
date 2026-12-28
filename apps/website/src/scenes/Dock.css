@@ -1,0 +1,74 @@
+.review-rail {
+  position: absolute;
+  top: 54px;
+  left: calc(100% + 8px);
+  height: 82px;
+  width: 6px;
+  border-radius: 5px;
+  background: #0003;
+  touch-action: none;
+  cursor: grab;
+}
+[data-left='true'] .review-rail {
+  left: -14px;
+}
+.review-rail:before {
+  content: '';
+  position: absolute;
+  inset: -6px -7px;
+}
+.review-rail i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: inherit;
+  background: white;
+}
+.review-scroller {
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  overflow: auto;
+  mask-image: linear-gradient(
+    #0000,
+    black var(--start, 30px),
+    black calc(100% - var(--end, 30px)),
+    #0000
+  );
+}
+.review-scroller[data-start='true'] {
+  --start: 0px;
+}
+.review-scroller[data-end='true'] {
+  --end: 0px;
+}
+.review-grip {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.review-grip:active {
+  cursor: grabbing;
+}
+.review-close {
+  position: absolute;
+  left: 60px;
+  top: 28px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffffcc;
+  color: #1b1b20;
+  font: 600 22px/1 system-ui;
+  padding: 0;
+  border: 0;
+}
+.review-close img {
+  width: 20px;
+  height: 20px;
+}
+[data-left='true'] .review-close {
+  left: auto;
+  right: 60px;
+}

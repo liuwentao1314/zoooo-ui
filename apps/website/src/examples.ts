@@ -1,19 +1,89 @@
 import source from './demos.tsx?raw'
-import type { Config, Entry } from './catalog'
+import { buttonKinds, previewColor, type Config, type Entry } from './catalog'
+import diagnostics from '../../playground/diagnostics.ts?raw'
+import sceneSource from '../../playground/scene.ts?raw'
+import stageCss from '../../playground/preview.css?raw'
+import controlCss from '../../playground/controls.css?raw'
 
 export const repo = 'https://github.com/liuwentao1314/zoooo-ui'
 export const base = 'https://liuwentao1314.github.io/zoooo-ui/'
 export const platforms = ['React', 'Unreal Engine', 'React Native', 'Flutter']
 export const zhStates = ['等待中', '进行中', '我创建的', '收到邀请', '最近加入', '私密']
-export const enStates = ['Waiting', 'Live', 'Created', 'Invited', 'Recent', 'Private']
+export const enStates = ['Waiting', 'Playing', 'Created', 'Invites', 'Recent', 'Private']
 export const quote = (s: string) => JSON.stringify(s)
 const colors = ['#6BF26E', '#FDC651', '#74C7FF', '#FFACD2', '#DEDEE0', '#536283']
 
+import catalogText from './catalog.ts?raw'
+const sceneFiles = import.meta.glob<string>('./scenes/*.{tsx,css}', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+})
+function sceneCode(item: Entry, p: Config) {
+  const files = (name: string) => sceneFiles['./scenes/' + name] || ''
+  const home = item.demo === 'Menu'
+  const body =
+    files(item.demo + '.tsx') +
+    (home ? '\n' + files('Lobby.tsx').replace("import * as React from 'react'", '') : '')
+  const dock = body.includes("from './Dock'")
+  const helpers = dock ? files('Dock.tsx').replace("import * as React from 'react'", '') : ''
+  const component = body.replace(/^import .*from ['"]\.\.?\/.*$/gm, '')
+  const config = catalogText.match(/export type Config = \{[\s\S]*?\n\}/)![0]
+  const settings = JSON.stringify(
+    {
+      ...p,
+      art: base + 'art/',
+      assets: {},
+      paragraphs: [],
+      scrollDemo: undefined,
+      restartTimer: undefined,
+      refreshAttempt: undefined
+    },
+    null,
+    2
+  )
+  const color = previewColor(item, p)
+  const draw = p.glass || color
+  const css =
+    stageCss +
+    (dock ? files('Dock.css') : '') +
+    files(item.demo + '.css') +
+    (home ? files('Lobby.css') : '')
+  const style = '@scope (.zui-example) { * {box-sizing:border-box} p{margin:0} ' + css + '}'
+  const tag = '<' + item.demo + ' {...settings}/>'
+  const content = p.glass ? '<LiquidGlassProvider source={scene}>' + tag + '</LiquidGlassProvider>' : tag
+  return `import '@zoooo/react/styles.css'
+${p.glass ? "import { LiquidGlassProvider } from '@zoooo/react'" : ''}
+${component}
+${helpers}
+${config}
+const settings:Config = ${settings}
+export default function Demo() {
+ ${
+   draw
+     ? `const scene = React.useRef<HTMLCanvasElement>(null)
+ React.useLayoutEffect(()=>paintScene(scene.current!, ${color}, ${p.stripes}),[])`
+     : ''
+ }
+ return <div className="zui-example">
+   <style>{previewStyles}</style>
+   <div className="demo original" data-zui-stage="" data-palette="${p.theme}" data-theme="light" style={{width:874,height:402,position:'relative'}}>
+   ${draw ? '<canvas ref={scene} className="scene" width={1280} height={760} aria-hidden="true" />' : ''}
+   ${content}
+   </div>
+ </div>
+}
+${draw ? sceneSource : ''}
+const previewStyles=${quote(style)}`
+}
+
 export function reactCode(item: Entry, p: Config) {
+  if (sceneFiles['./scenes/' + item.demo + '.tsx']) return sceneCode(item, p)
   const start = source.indexOf('export function ' + item.demo + '(')
   if (start === -1) throw new Error(item.id)
   const body = source.slice(source.indexOf('{', start) + 1, source.indexOf('\n}', start))
   const imports = Array.from(source.matchAll(/import \{([^}]+)\} from '([^']+)'/g), ([, list, from]) => {
+    if (from.startsWith('.')) return ''
     const used = list
       .split(',')
       .filter((x) => x.trim())
@@ -21,32 +91,176 @@ export function reactCode(item: Entry, p: Config) {
       .filter((x) => new RegExp('\\b' + x + '\\b').test(body))
     return used.length ? `import { ${used.join(', ')} } from '${from}'\n` : ''
   }).join('')
-  const props = Object.entries({ ...p, art: base + 'art/' })
+  // Fixture data never goes into a copyable example. A public example uses its
+  // own artwork and can supply its own sprite URLs through the same slots.
+  const props = Object.entries({ ...p, art: base + 'art/', assets: {}, paragraphs: [] })
     .filter(([key]) => new RegExp('\\bp\\.' + key + '\\b').test(body))
-    .map(
-      ([key, val]) =>
-        `    ${key}: ${JSON.stringify(val)}${key === 'theme' ? " as 'light' | 'dark'" : ''}`
-    )
-  return `${imports}import '@zoooo/react/styles.css'
-
-export default function Demo() {
+    .map(([key, val]) => {
+      const cast =
+        key === 'theme'
+          ? " as 'light' | 'dark'"
+          : key === 'login'
+            ? ' as const'
+            : key === 'assets'
+              ? ' as Record<string, string>'
+              : key === 'paragraphs'
+                ? ' as string[]'
+                : ''
+      return `    ${key}: ${JSON.stringify(val)}${cast}`
+    })
+  const component = `{
   const p = {
 ${props.join(',\n')}
   }${body}
+}`
+  const header = imports + "import '@zoooo/react/styles.css'\n"
+
+  const color = previewColor(item, p)
+  const draw = color || p.glass || item.demo === 'Glass'
+  const css = stageCss + (body.includes('demo-') || body.includes('control-samples') ? controlCss : '')
+  const styles = '@scope (.zui-example) { * {box-sizing:border-box} p {margin:0} ' + css + '}'
+  const canvas = draw
+    ? '<canvas ref={scene} className="scene" width={1280} height={760} aria-hidden="true" />'
+    : ''
+  const content = p.glass
+    ? '<LiquidGlassProvider source={scene}><Content /></LiquidGlassProvider>'
+    : '<Content />'
+  return `${header}${draw ? "import * as React from 'react'\n" : ''}${p.glass ? "import { LiquidGlassProvider } from '@zoooo/react'\n" : ''}
+function Content() ${component}
+
+export default function Demo() {${
+    draw
+      ? `
+  const scene = React.useRef<HTMLCanvasElement>(null)
+  React.useLayoutEffect(() => paintScene(scene.current!, ${color}, ${p.stripes}), [])`
+      : ''
+  }
+  return (
+    <div className="zui-example">
+      <style>{previewStyles}</style>
+      <div className="demo${item.demo === 'Glass' ? '' : ' original'}" data-zui-stage="" data-theme="light"
+        data-palette="${p.theme}" style={{height:402}}>
+        ${canvas}
+        ${content}
+      </div>
+    </div>
+  )
+}
+${draw ? '\n' + sceneSource.replace('export function paintScene', 'function paintScene') : ''}
+${item.demo === 'Toggle' ? diagnostics.replaceAll('export function', 'function') : ''}
+const previewStyles = ${quote(styles)}`
+}
+
+// A copyable SDK call without the preview canvas or the surrounding gallery.
+export function usageCode(item: Entry, p: Config) {
+  const language = p.en ? 'en-US' : 'zh-CN'
+  const text = '{' + quote(p.text) + '}'
+  if (p.login) {
+    // The material preview also needs the backdrop canvas. Keep it in the full example.
+    if (p.glass) return
+    const preset = Object.entries(p.login)
+      .filter(([, v]) => v !== undefined)
+      .map(([name, v]) => name + ': ' + JSON.stringify(v))
+      .join(',\n          ')
+    return `import { LoginDialog, type LoginDialogProps } from '@zoooo/react'
+import '@zoooo/react/styles.css'
+
+type Actions = Pick<LoginDialogProps,
+  'onRequestCode' | 'verify' | 'onVerified' | 'onDismiss' | 'onDocument'>
+
+export default function Demo(actions: Actions) {
+  return (
+    <div style={{ position: 'relative', height: 402 }}>
+      <LoginDialog
+        {...actions}
+        brand=${text}
+        language="${language}"
+        theme="${p.theme}"
+        initial={{
+          ${preset}
+        }}
+      />
+    </div>
+  )
+}`
+  }
+  const kind = buttonKinds[item.id]
+  if (!kind) return
+  const props = [`kind="${kind}"`, `theme="${p.theme}"`]
+  if ((p.flag && kind !== 'album-add' && kind !== 'provider') || (kind === 'pair' && p.pick === 2))
+    props.push('disabled')
+  const click = 'onClick={() => console.log("click")}'
+  let setup = ''
+  switch (kind) {
+    case 'pair':
+      // The comparison grid and the standalone secondary / destructive actions use different markup.
+      if (p.pick >= 5) return
+      if (p.pick === 1) props.push('pressed')
+      if (p.pick === 4) props.push('hit')
+      props.push(
+        `cancel="${p.en ? 'Cancel' : '取消'}"`,
+        'confirm=' + text,
+        'onCancel={() => console.log("cancel")}',
+        'onConfirm={() => console.log("confirm")}'
+      )
+      break
+    case 'album-add':
+      setup = `  const [compact, setCompact] = useState(${p.flag})\n`
+      props.push(
+        `language="${language}"`,
+        'compact={compact}',
+        'onExpand={() => setCompact(false)}',
+        'onAdd={() => console.log("add")}'
+      )
+      break
+    case 'sidebar':
+      props.push(
+        `action="${['more', 'more', 'back', 'remove', 'close'][p.pick]}"`,
+        'label=' + text,
+        `icon="${['…', '…', '‹', '−', '×'][p.pick]}"`,
+        click
+      )
+      break
+    case 'party':
+      props.push('action="create"', 'label=' + text, click)
+      break
+    case 'process':
+      props.push('children=' + text, click)
+      break
+    case 'provider':
+      if (p.flag) return
+      props.push('label=' + text, 'icon="A"', click)
+      break
+    case 'home':
+      props.push('label=' + text, 'icon="◧"', click)
+      break
+    case 'close':
+      props.push('label=' + text, click)
+      break
+  }
+  return `${setup ? "import { useState } from 'react'\n" : ''}import { PlaygroundButton } from '@zoooo/react'
+import '@zoooo/react/styles.css'
+
+export default function Demo() {
+${setup}  return (
+    <PlaygroundButton
+      ${props.join('\n      ')}
+    />
+  )
 }`
 }
 
 // Only publish calls to SDK methods present in the tagged release.
 export function unrealCode(item: Entry, p: Config) {
   const title = quote(p.text)
-  const material = p.flag ? 'glass' : 'solid'
+  const material = p.glass ? 'glass' : 'solid'
   if (item.demo === 'Action' && !p.flag)
     return `import { Button, UI } from '@zoooo/ue'
 
 UI.setCursorVisible(true)
 Button.show({
   text: ${title},
-  type: '${['primary', 'secondary', 'destructive'][p.pick]}',
+  type: '${p.pick === 6 ? 'secondary' : p.pick === 7 ? 'destructive' : 'primary'}',
   onPress: () => Button.hide()
 })`
   if (item.demo === 'Confirm' && p.id !== 'confirmation-three')
@@ -85,16 +299,9 @@ export function samples(item: Entry, p: Config, platform: number) {
   ].includes(d)
   const toggle = ['Toggle', 'Consent'].includes(d)
   const field = ['Input', 'Code', 'Login'].includes(d) || p.id === 'user-card-name'
-  const picture = [
-    'Thumbnail',
-    'Avatar',
-    'Print',
-    'Account',
-    'Photos',
-    'Select',
-    'Visitor',
-    'Room'
-  ].includes(d)
+  const picture = ['Thumbnail', 'Avatar', 'Print', 'Account', 'Wall', 'Select', 'Pass', 'Room'].includes(
+    d
+  )
   const labels = [...(p.en ? enStates : zhStates)]
   labels[Math.max(p.pick - 1, 0)] = p.text
   const tags = labels
@@ -106,7 +313,7 @@ export function samples(item: Entry, p: Config, platform: number) {
   const many =
     d === 'Members' ||
     d === 'Settings' ||
-    d === 'Scroll' ||
+    d === 'Album' ||
     d === 'Lobby' ||
     d === 'Tabs' ||
     d === 'PartyTabsDemo' ||
@@ -118,14 +325,14 @@ export function samples(item: Entry, p: Config, platform: number) {
         ? p.en
           ? ['Music', 'Notifications']
           : ['背景音乐', '消息提醒']
-        : d === 'Scroll'
-          ? Array.from({ length: p.value }, (_, i) => p.text + ' ' + (i + 1))
+        : d === 'Album'
+          ? Array.from({ length: 9 }, (_, i) => p.text + ' ' + (i + 1))
           : d === 'Tabs'
             ? [p.en ? 'Privacy' : '隐私政策']
             : d === 'Menu'
               ? p.en
-                ? ['Friends', 'Album', 'Settings']
-                : ['好友', '相册', '设置']
+                ? ['Wardrobe', 'Music', 'Album', 'Settings']
+                : ['衣橱', '音乐', '相册', '设置']
               : p.en
                 ? ['My parties', 'History']
                 : ['我的派对', '历史派对']
@@ -136,10 +343,10 @@ export function samples(item: Entry, p: Config, platform: number) {
   const image =
     base +
     'art/' +
-    (['Avatar', 'Account', 'Visitor'].includes(d) ? 'pal' : 'bay') +
+    (['Avatar', 'Account', 'Pass'].includes(d) ? 'pal' : 'bay') +
     ((item.range === '形象编号' ? p.value - 1 : p.pick) % 4) +
     '.png'
-  const text = d === 'Indicators' ? p.text + ' ' + p.value + '/10' : p.text
+  const text = d === 'Indicators' ? p.text + ' ' + p.value + '/30' : p.text
 
   if (platform === 1) {
     const label = (v: string) => `FText::FromString(TEXT(${quote(v)}))`

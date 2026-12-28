@@ -1,0 +1,155 @@
+.album-review {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  user-select: none;
+}
+.album-window {
+  position: absolute;
+  left: 486px;
+  top: 20px;
+  width: 328px;
+  height: 362px;
+  border-radius: 28px;
+  background: #fff;
+  color: #1b1b20;
+}
+.album-review[data-left='true'] .album-window {
+  left: 60px;
+}
+.album-review[data-tone='dark'] .album-window {
+  background: #202127;
+  color: #fff;
+}
+.album-review .album-window[data-material='liquid'] {
+  background: transparent;
+}
+.album-window > .zx-liquid-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.album-window .review-grip {
+  position: relative;
+  padding: 20px 17px 0;
+  height: 56px;
+  font:
+    600 14px/20px Poppins,
+    system-ui,
+    sans-serif;
+}
+.album-window .review-scroller {
+  position: absolute;
+  inset: 56px 0 0;
+  border-radius: 0 0 28px 28px;
+}
+.album-window .review-rail {
+  top: 56px;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  gap: 12px;
+  padding: 4px 17px 70px;
+}
+.album-grid > p {
+  grid-column: 1/-1;
+  text-align: center;
+  padding-top: 76px;
+}
+.album-review dialog.zui-dialog[open] {
+  z-index: 4;
+  background-color: #0003;
+}
+.album-grid > div {
+  width: 90px;
+  height: 90px;
+}
+.album-grid .zx-thumbnail {
+  height: 100%;
+}
+.album-grid .zx-thumbnail img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.album-tool {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 5px #0002);
+}
+.album-tool:has([data-compact]) {
+  filter: none;
+}
+.album-review .album-tool [data-compact] .zx-album-add-face {
+  background: transparent;
+  backdrop-filter: none;
+}
+.album-review[data-tone='light'] .album-tool .zx-album-add:not([data-compact]) .zx-album-add-face {
+  background-color: #efedf2;
+}
+.album-view {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60px;
+  width: 406px;
+}
+.album-review[data-left='true'] .album-view {
+  left: 408px;
+}
+.album-view .zx-print {
+  display: block;
+  padding: 0;
+}
+.album-view .zx-print-space {
+  position: absolute;
+  inset: 86px 0 auto;
+  height: 253px;
+}
+.album-view .zx-print-turn {
+  width: var(--photo-width);
+}
+.album-view .zx-print-tools,
+.album-view > button:where(:not(.review-close)) {
+  position: absolute;
+  top: 316px;
+  left: 122px;
+  filter: drop-shadow(0 2px 4px #0002);
+}
+.album-view > .review-close {
+  left: 0;
+  z-index: 1;
+}
+.album-view > button:where(:not(.review-close)) {
+  display: grid;
+  place-items: center;
+  background: #ffffffe6;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  width: 48px;
+  height: 48px;
+}
+.album-view > .album-trash {
+  left: 188px;
+}
+.album-view > .album-save {
+  left: 254px;
+}
+.album-view > button:where(:not(.review-close)) img {
+  width: 24px;
+  height: 24px;
+}
+.album-view > button:active {
+  scale: 0.96;
+}
+.album-review[data-tone='dark'] .album-view > button {
+  background: #1b1b20e6;
+  color: white;
+}
+.album-review[data-tone='dark'] .album-view > button img {
+  filter: invert(1);
+}

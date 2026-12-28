@@ -1,0 +1,33 @@
+.demo-dialog-atom-surface{display:grid;gap:13px;padding:20px;border-radius:20px;background:#fffffff2;color:#1b1b20;--focus: var(--z-action)}
+.demo-dialog-atom-artwork-pair{grid-template-columns:repeat(2,minmax(0,1fr));width:min(260px,calc(100% - 32px))}
+.demo-dialog-atom-artwork-pair figure{display:grid;place-items:center;align-content:start;gap:8px;margin:0;text-align:center;font:500 13px/1.5 Poppins,sans-serif}
+.demo-sidebar-atom-samples{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;padding:18px 24px;border-radius:16px;background:#f6f7f8;color:#1b1b20;font:500 12px/1.4 Poppins,sans-serif;--focus: var(--z-action)}
+.demo-sidebar-atom-sample{display:grid;grid-template-rows:42px auto;justify-items:center;align-items:center;gap:8px;text-align:center}
+.demo-album-sample{width:min(360px,calc(100% - 32px));-webkit-user-select:none;user-select:none}
+.demo-album-sample-preview{display:block;width:100%;height:206px;border-radius:16px;background:#f6f7f8;object-fit:cover}
+.demo-party-atom-surface{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;max-width:100%;gap:12px;margin:auto;padding:16px;border-radius:16px;background:#fff;color:#1b1b20}
+.demo-party-stat-surface{background:#3c3c3c}
+.demo-party-card-atom{width:min(226px,100%);padding:0;background:transparent}
+.demo-party-atom-tab-content{flex-basis:100%;text-align:center;font-size:12px}
+.demo-party-atom-feedback{margin:8px 0 0;text-align:center;font-size:12px}
+
+.control-samples {width:min(100% - 24px,420px)}
+.demo-party-atom-surface [role=tabpanel] {flex-basis:100%;text-align:center;font-size:12px}
+.demo-party-atom-feedback {color:#667085}
+.demo-photo-thumbnail-atom {display:flex;gap:12px;width:min(100%,302px);margin:0;padding:4px;list-style:none}
+.demo-photo-thumbnail-atom li {flex:1;min-width:0}
+.control-samples[data-tone=dark] :is(.demo-sidebar-atom-samples,.demo-dialog-atom-surface,.demo-party-atom-surface:not(.demo-party-card-atom)) {background:#242634;color:white}
+.control-samples[data-tone=dark] .zx-avatar {border-color:#6e7894}
+.control-samples[data-tone=dark] .zx-dialog-artwork {filter:drop-shadow(0 1px 2px #161928)}
+.demo.original[data-theme=light]:has(.zx-home-primary-button) {background:linear-gradient(#393939,#606060)}
+.demo-home-entry {
+  display:flex; position:absolute; inset:50% auto auto 50%; align-items:center;
+  translate:-50% -50%; will-change:transform
+}
+@media(prefers-reduced-motion:no-preference) {
+  .demo-home-entry {animation:demo-hud-show .32s cubic-bezier(.22,1.4,.36,1) backwards}
+}
+@keyframes demo-hud-show {from{opacity:0;transform:translateX(8px) scale(.96)}to{opacity:1;transform:none}}
+/* The original album owns its full-size background, inside the rounded stage. */
+.demo-photo-scene {position:absolute; inset:0; display:grid; place-items:center; grid-template:100%/100%; transform:translateZ(0)}
+.demo.original:not(:has(>.scene)) .demo-photo-scene {background:inherit}

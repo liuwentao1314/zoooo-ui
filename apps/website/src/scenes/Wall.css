@@ -1,0 +1,95 @@
+.photo-editor,
+.wall-sample {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.wall-sample {
+  background: linear-gradient(115deg, #eee7dcbe, #cfc8b996);
+}
+.wall-options,
+.wall-tools button {
+  border: 0;
+  background: white;
+  color: #1b1b20;
+  padding: 12px 20px;
+  border-radius: 26px;
+  font-weight: 600;
+}
+.wall-options {
+  position: absolute;
+  right: 60px;
+  top: 24px;
+}
+.wall-grid {
+  position: absolute;
+  top: 20px;
+  right: 60px;
+  bottom: 20px;
+  width: 328px;
+  border-radius: 28px;
+  background: #fffd;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px;
+  gap: 12px;
+}
+.wall-grid:has(.zx-liquid-panel) {
+  background: none;
+}
+.wall-grid > .zx-liquid-panel {
+  position: absolute;
+  inset: 0;
+}
+.wall-grid button {
+  position: relative;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.wall-grid img,
+.wall-paper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wall-grid button[aria-pressed='true'] {
+  outline: 4px solid #00bf6f;
+}
+.wall-detail {
+  position: absolute;
+  inset: 0 390px 0 0;
+}
+.wall-paper {
+  position: absolute;
+  top: 90px;
+  width: 340px;
+  height: 190px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  border: 10px solid;
+  padding: 0;
+  background: #fff;
+  box-shadow: 0 4px 20px #59352440;
+}
+.wall-paper[data-active='true'] {
+  outline: 3px dashed white;
+  outline-offset: 6px;
+}
+.wall-sample .zx-wheel {
+  position: absolute;
+  right: 60px;
+  top: 0;
+}
+.wall-tools {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+}

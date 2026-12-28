@@ -1,0 +1,166 @@
+.pass-review {
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+.pass-review[data-piece] .zx-profile-layer {
+  background: transparent;
+  pointer-events: none;
+  animation: none;
+}
+.pass-review[data-piece] .zx-profile {
+  width: 420px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff !important;
+  pointer-events: auto;
+}
+.pass-review[data-piece] [data-tone='dark'] .zx-profile {
+  background: #30272c !important;
+}
+.pass-review[data-piece] .zx-profile > * {
+  display: none;
+  position: relative;
+  inset: auto;
+}
+.pass-review[data-piece='portrait'] .zx-profile > .zx-profile-portrait,
+.pass-review[data-piece='name'] .zx-profile > .zx-profile-name,
+.pass-review[data-piece='identity'] .zx-profile > .zx-profile-identity {
+  display: block;
+  height: auto;
+}
+.pass-review[data-piece='portrait'] .zx-profile > .zx-profile-portrait {
+  height: 200px;
+}
+.pass-review[data-piece='actions'] .zx-profile > .zx-profile-avatar-action {
+  display: grid;
+}
+.pass-review[data-guest='true'] .zx-profile-avatar-action:not(.guest-add) {
+  display: none;
+}
+.visitor-menu,
+.visitor-menu > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+.visitor-menu {
+  position: absolute;
+  right: 18px;
+  top: 23px;
+}
+.visitor-menu > div,
+.zx-profile .visitor-menu > button {
+  border-radius: 24px;
+  background: #401b20;
+  color: #fff;
+}
+.visitor-menu > div {
+  width: 104px;
+  justify-content: center;
+  gap: 0;
+}
+.zx-profile .visitor-menu button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  color: #fff;
+}
+.zx-profile .visitor-menu > button {
+  width: 28px;
+  height: 28px;
+}
+.visitor-menu img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+.visitor-menu > button img {
+  width: 16px;
+  height: 16px;
+}
+.pass-review[data-overlay='true'] .zx-profile-layer {
+  visibility: hidden;
+}
+.pass-review .guest-add[aria-busy='true'] img {
+  animation: zx-card-spin 1s linear infinite;
+}
+.pass-review .guest-add:disabled {
+  cursor: default;
+  color: #401b20;
+}
+.pass-review dialog.zui-dialog[open] {
+  background: #0003;
+}
+.report-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0003;
+  z-index: 5;
+}
+.report-reasons {
+  width: 390px;
+  display: grid;
+  padding: 24px 32px 32px;
+  border-radius: 34px;
+  background: linear-gradient(#efefeff7, #f7f7f7f2);
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    0 12px 38px #0002;
+  gap: 16px;
+  color: #1b1b20;
+  font:
+    600 16px/1.4 Poppins,
+    system-ui,
+    sans-serif;
+}
+.report-reasons header {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.report-reasons button {
+  border: none;
+  color: inherit;
+  font: inherit;
+  background: #1b1b2014;
+  border-radius: 28px;
+  height: 48px;
+}
+.report-reasons header button {
+  width: 32px;
+  height: 32px;
+  background: #fffc;
+  margin-right: -8px;
+  color: #1b1b20;
+}
+.report-reasons button[aria-pressed='true'] {
+  outline: 4px solid #00bf6f;
+}
+.report-reasons .report-next {
+  background: #1b1b20;
+  color: #fff;
+}
+.report-reasons[data-tone='dark'] {
+  background: #24252a;
+  color: white;
+}
+.report-reasons[data-tone='dark'] > button {
+  background: #fff2;
+}
+.pass-review:is([data-guest='true'], [data-piece]) .zx-profile {
+  font-family: Preahvihear, sans-serif;
+}
+.pass-review[data-guest='true'] .zx-profile-label {
+  top: 35px;
+}

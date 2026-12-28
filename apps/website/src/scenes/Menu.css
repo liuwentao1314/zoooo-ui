@@ -1,0 +1,413 @@
+.home-review,
+.home-review .home-scene-host,
+.room-loading,
+.room-alt {
+  position: absolute;
+  inset: 0;
+}
+.home-review,
+.room-loading,
+.room-alt {
+  display: grid;
+  place-items: center;
+  font:
+    500 14px/1.4 Poppins,
+    system-ui,
+    sans-serif;
+}
+.home-review .home-scene-host {
+  z-index: 0;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.home-review .home-scene-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.room-loading {
+  pointer-events: none;
+}
+.room-loading img {
+  width: 136px;
+}
+.room-alt {
+  background-size: cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.room-alt button,
+.review-reopen {
+  color: #1b1b20;
+  background: white;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 24px;
+}
+.home-shortcuts,
+.home-utilities,
+.home-main,
+.feature-grid {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.home-review :is(.home-shortcuts, .home-utilities, .home-main, .feature-grid, .review-grip) button,
+.nearby-review button {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-review :is(.home-shortcuts, .home-utilities, .home-main, .feature-grid) button:active,
+.nearby-review button:active {
+  scale: 0.95;
+}
+.home-review :is(.home-shortcuts, .home-main, .home-utilities) img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) opacity(0.86);
+}
+.home-review:is([data-room='true'], [data-tone='dark'])
+  :is(.home-shortcuts, .home-main, .home-utilities)
+  img {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+.home-review:is([data-room='true'], [data-tone='dark']) {
+  color: #fff;
+}
+.home-review[data-feature='false'] .home-shortcuts img {
+  width: 32px;
+  height: 32px;
+}
+.home-review .home-utilities button:last-child img {
+  width: 20px;
+  height: 20px;
+}
+.home-review .home-main img {
+  width: 28px;
+  height: 28px;
+}
+.home-review .home-shortcuts button {
+  width: 44px;
+  height: 44px;
+}
+.home-review .home-shortcuts button[aria-expanded='true'] {
+  background: #0002;
+  border-radius: 50%;
+}
+.home-review .home-utilities {
+  gap: 18px;
+}
+.home-review .home-utilities button {
+  width: 24px;
+  height: 24px;
+}
+.home-review .home-main {
+  gap: 8px;
+}
+.home-review .home-main button,
+.nearby-review button {
+  position: relative;
+  width: 54px;
+  height: 44px;
+  gap: 4px;
+  border-radius: 30px;
+  font:
+    600 16px/1.2 Poppins,
+    system-ui,
+    sans-serif;
+}
+.home-review .home-main button:before,
+.nearby-review button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, #fff8, transparent 38% 62%, #fff8);
+  mask:
+    linear-gradient(white, white) content-box,
+    linear-gradient(white, white);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.home-review .home-main button + button {
+  min-width: 101px;
+  width: auto;
+  padding: 0 16px;
+}
+.home-review[data-full='true']
+  :is(.home-shortcuts, .home-utilities, .home-main, .home-profile, .home-phone) {
+  position: absolute;
+}
+.home-review[data-full='true'] .home-shortcuts {
+  right: 54px;
+  top: 14px;
+}
+.home-profile {
+  left: 60px;
+  top: 20px;
+}
+.home-phone {
+  right: 60px;
+  bottom: 20px;
+}
+.home-review[data-full='true'] .home-main {
+  left: 60px;
+  bottom: 32px;
+}
+.home-review[data-full='true'] .home-utilities {
+  left: 241px;
+  bottom: 42px;
+}
+.feature-box,
+.feature-grid.single {
+  background: #191c27d1;
+  backdrop-filter: blur(40px);
+  color: #ffffffce;
+  border-radius: 28px;
+}
+.feature-box {
+  position: absolute;
+  top: 20px;
+  left: 558px;
+  width: 256px;
+  height: 362px;
+  padding: 12px;
+  overflow: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+}
+.home-review[data-left='true'] .feature-box {
+  left: 60px;
+}
+.feature-box .review-grip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: white;
+}
+.home-review .feature-box .review-grip button {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: #ffffff1f;
+  font-size: 20px;
+}
+.feature-box h4 {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  opacity: 0.6;
+}
+.feature-grid {
+  flex-wrap: wrap;
+  min-height: 69px;
+}
+.feature-box .feature-grid {
+  padding-block: 8px;
+}
+.feature-box section:last-child {
+  min-height: 183px;
+}
+.home-review[data-feature='true'] .home-shortcuts button {
+  touch-action: none;
+}
+.home-review[data-feature='true'] .home-shortcuts button[aria-pressed='false'] {
+  opacity: 0.57;
+}
+.home-review[data-feature='true'][data-tone='light'] .home-shortcuts img {
+  filter: brightness(0.18);
+}
+.home-review .feature-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 5px #0004);
+}
+.feature-ghost img {
+  width: 44px;
+  height: 44px;
+}
+.home-review .feature-scrim {
+  position: absolute;
+  inset: 0;
+}
+.home-review .feature-box [data-target='true'],
+.home-review .home-shortcuts button[data-target='true'] {
+  background: #ffffff52;
+  border-radius: 14px;
+}
+.home-review .home-shortcuts button[data-drag='true'] {
+  opacity: 0.4;
+}
+.feature-grid.single {
+  border-radius: 16px;
+}
+.home-review .feature-grid button {
+  border-radius: 16px;
+  flex-direction: column;
+  gap: 0;
+  font:
+    600 10px/1.3 Poppins,
+    system-ui,
+    sans-serif;
+  width: 58px;
+  height: 69px;
+  touch-action: none;
+  user-select: none;
+}
+.home-review .feature-grid button[data-target='true'],
+.home-review .feature-grid button[aria-pressed='true'] {
+  background: #ffffff36;
+  color: white;
+}
+.home-review .feature-grid button[data-drag='true'] {
+  opacity: 0.45;
+  scale: 1.1;
+}
+.feature-grid img {
+  width: 28px;
+  height: 28px;
+  margin-block: 7px;
+  opacity: 0.96;
+  filter: brightness(0) invert(1);
+}
+.feature-grid img[src*='legacy-feature'] {
+  width: 42px;
+  height: 42px;
+  margin-block: 0;
+}
+.feature-grid.single button {
+  width: 59px;
+}
+.feature-grid button span {
+  max-width: 54px;
+}
+.feature-grid button[aria-pressed='true'] img {
+  opacity: 1;
+}
+
+.home-review output {
+  font-weight: 400;
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.home-review[data-full='true'] output:not(:empty) {
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1b1b20bd;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.nearby-review {
+  background: linear-gradient(#393939, #606060);
+  color: #fff;
+}
+.nearby-review > div {
+  position: absolute;
+  right: 217px;
+  bottom: 32px;
+  display: grid;
+  gap: 8px;
+}
+.nearby-review button {
+  width: 156px;
+  height: 32px;
+  padding: 0 12px;
+  justify-content: flex-start;
+  font-size: 12px;
+  background: linear-gradient(160deg, #fff0, #fff1);
+}
+.nearby-review button img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nearby-review button,
+  .feature-box,
+  .home-review[data-full='true']
+    :is(.home-shortcuts, .home-main, .home-utilities, .home-profile, .home-phone) {
+    animation: home-reveal 0.32s cubic-bezier(0.22, 1.4, 0.36, 1) backwards;
+  }
+  @keyframes home-reveal {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+      scale: 0.94;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+      scale: 1;
+    }
+  }
+}
+.home-review .primary-art {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+.home-review .home-main .primary-art img {
+  position: absolute;
+  max-width: none;
+}
+.home-review .primary-art.apartment img {
+  left: -20px;
+  top: -18px;
+  width: 71px;
+  height: 70px;
+}
+.home-review .primary-art.party img {
+  left: -19px;
+  top: -19px;
+  width: 67px;
+  height: 71px;
+}
+.home-review .shortcut-dots {
+  display: grid;
+  grid-template-columns: 6px 6px;
+  gap: 4px;
+  color: #606060;
+}
+.home-review .shortcut-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.home-review:is([data-room='true'], [data-tone='dark']) .shortcut-dots {
+  color: #fffb;
+}
+.home-review:is([data-room='true'], [data-tone='dark'])
+  :is(.home-shortcuts, .home-main, .home-utilities)
+  img {
+  filter: none;
+  opacity: 1;
+}
+.home-review .party-review {
+  z-index: 4;
+  background: linear-gradient(#cecece, #f6f7f8);
+  color: #1b1b20;
+}

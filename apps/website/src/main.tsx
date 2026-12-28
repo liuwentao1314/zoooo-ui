@@ -16,32 +16,54 @@ import {
   PanelRight,
   Ellipsis,
   ImagePlus,
-  Camera,
+  Images,
+  House,
+  IdCard,
+  History,
+  MousePointerClick,
+  Gamepad2,
   Signal,
   CircleCheck,
   Monitor,
   Star,
   MousePointer2,
   LayoutGrid,
-  Rows3,
-  SquareMousePointer
+  Rows3
 } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import '@zoooo/react/styles.css'
 import './site.css'
-import { entries, sections, type Entry, findEntry, matches } from './catalog'
+import {
+  sections,
+  type Entry,
+  findEntry,
+  directory,
+  resultTitle,
+  displayName,
+  mainEntry,
+  family,
+  directoryResults
+} from './catalog'
 import { repo } from './examples'
 
+const GlassTile = lazy(() => import('./GlassTile'))
 const Lab = lazy(() => import('./Lab'))
 const Start = lazy(() => import('./Start'))
 const links = [
   ['home', '首页'],
   ['components', '组件'],
-  ['design', '设计规范'],
   ['start', '快速开始']
 ]
 function route() {
-  return location.hash.slice(1).replace(/^(catalog|components)\//, '') || 'home'
+  const id = location.hash.slice(1).replace(/^(catalog|components)\//, '') || 'home'
+  // Old bookmarks for the internal guides now open the public catalog.
+  if (
+    ['design', 'colors', 'typography', 'layout', 'control-sizing', 'motion', 'acceptance'].includes(id)
+  ) {
+    history.replaceState(history.state, '', '#components')
+    return 'components'
+  }
+  return id
 }
 function Brand() {
   return (
@@ -56,7 +78,7 @@ function Finder({ close }: { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [filter, set] = useState('')
   const [index, move] = useState(0)
-  const items = entries.filter((item) => matches(item, filter))
+  const items = directoryResults(directory, filter)
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
@@ -95,7 +117,7 @@ function Finder({ close }: { close: () => void }) {
               set(e.target.value)
               move(0)
             }}
-            placeholder="搜索组件、演示和设计规范"
+            placeholder="搜索组件、演示或示例 ID"
           />
           <button onClick={close}>Esc</button>
         </label>
@@ -109,7 +131,7 @@ function Finder({ close }: { close: () => void }) {
               onMouseMove={() => move(i)}
             >
               <Blocks size={16} />
-              <b>{x.title}</b> <small>{x.name}</small>
+              <b>{resultTitle(x)}</b> <small>{displayName(x)}</small>
               <span />
               {x.group}
             </a>
@@ -229,7 +251,7 @@ const spotlight = [
   'party-room-badges',
   'confirmation',
   'segmented-tabs',
-  'toast-icon',
+  'toast-text',
   'member-avatar',
   'glass',
   'process-input',
@@ -293,16 +315,22 @@ function Mini({ item: x }: { item: Entry }): ReactNode {
         {x.text}
       </div>
     )
-  if (['Members', 'Avatar', 'Account', 'Visitor'].includes(d))
+  if (['Members', 'Avatar', 'Account'].includes(d) || x.id === 'user-card-portrait')
     return <div className="faces">{[0, 1, 2].map(avatar)}</div>
   if (d === 'Thumbnail' || d === 'Print' || d === 'Room')
     return <div className="mini-print">{photo(d === 'Room' ? 1 : 0)}</div>
-  if (d === 'Glass' || d === 'Select' || d === 'Photos' || d === 'Wheel')
+  if (d === 'Glass')
+    return (
+      <Suspense fallback={null}>
+        <GlassTile />
+      </Suspense>
+    )
+  if (d === 'Select' || d === 'Album' || x.id.startsWith('photo-wall-') || d === 'Wheel')
     return <div className={'mini-set ' + d}>{[0, 1, 2].map(photo)}</div>
   if (d === 'Input' || d === 'Code')
     return (
       <div className="mini-field">
-        {x.text}
+        {x.text || (d === 'Input' ? '输入邮箱' : '输入验证码')}
         <ArrowRight size={16} />
       </div>
     )
@@ -320,29 +348,28 @@ function Mini({ item: x }: { item: Entry }): ReactNode {
       </div>
     )
   if (d === 'Artwork') return <img width="60" alt="" src="./art/notice.svg" />
-  if (x.id === 'colors')
-    return (
-      <div className="swatches">
-        {['#456bff', '#18c799', '#ffc257', '#fa6582'].map((c) => (
-          <i key={c} style={{ background: c }} />
-        ))}
-      </div>
-    )
-  if (x.id === 'typography' || x.id === 'user-card-name')
-    return <b style={{ fontSize: 40, color: '#3950cd' }}>Aa</b>
+  if (x.id === 'user-card-name') return <b style={{ fontSize: 40, color: '#3950cd' }}>Aa</b>
+  const specific: Record<string, typeof Star> = {
+    'home-layout-shortcuts': Gamepad2,
+    'home-layout': House,
+    'nearby-interactions': MousePointerClick,
+    'party-history': History
+  }
   const Icon =
+    specific[x.id] ||
     {
       AlbumAdd: ImagePlus,
       Settings: PanelRight,
       SideButton: Ellipsis,
       Menu: LayoutGrid,
       Close: X,
-      Scroll: Rows3,
+      Lobby: Rows3,
       Phone: Monitor,
-      ProfilePiece: Camera,
-      Indicators: Signal,
-      Guide: SquareMousePointer
-    }[d] || Star
+      Wall: Images,
+      Pass: IdCard,
+      Indicators: Signal
+    }[d] ||
+    Star
   return (
     <div className="mini-icon">
       <Icon size={29} />
@@ -352,13 +379,15 @@ function Mini({ item: x }: { item: Entry }): ReactNode {
 
 function Gallery({ page }: { page: string }) {
   const home = page === 'home'
-  const design = page === 'design'
-  const [filter, set] = useState(design ? sections[2] : '全部')
+  const [filter, set] = useState('全部')
   const [q, search] = useState('')
-  const list = [
-    ...spotlight.map((id) => findEntry(id)!),
-    ...entries.filter((x) => !spotlight.includes(x.id))
-  ].filter((x) => (filter === '全部' || filter === x.section) && matches(x, q))
+  const list = directoryResults(
+    [
+      ...spotlight.map((id) => findEntry(id)!),
+      ...directory.filter((x) => !spotlight.includes(x.id))
+    ].filter((x) => filter === '全部' || filter === x.section),
+    q
+  )
   const all = home ? list.slice(0, 12) : list
   return (
     <>
@@ -366,7 +395,7 @@ function Gallery({ page }: { page: string }) {
       <section className={'wrap gallery ' + (home ? 'front' : '')}>
         <div className="gallery-head">
           <h2>
-            {design ? '设计规范' : '组件总览'} <small>{list.length}</small>
+            组件总览 <small>{list.length}</small>
           </h2>
           {!home && (
             <label className="filter">
@@ -384,15 +413,13 @@ function Gallery({ page }: { page: string }) {
             </a>
           )}
         </div>
-        {!design && (
-          <div className="filters">
-            {['全部', ...sections].map((s) => (
-              <button key={s} aria-pressed={s === filter} onClick={() => set(s)}>
-                {s}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="filters">
+          {['全部', ...sections].map((s) => (
+            <button key={s} aria-pressed={s === filter} onClick={() => set(s)}>
+              {s}
+            </button>
+          ))}
+        </div>
         <div className="grid-list">
           {all.map((x, i) => (
             <a href={'#' + x.id} key={x.id} className="tile">
@@ -400,8 +427,8 @@ function Gallery({ page }: { page: string }) {
                 <Mini item={x} />
               </div>
               <div className="tile-name">
-                <b>{x.title}</b>
-                <small>{x.name}</small>
+                <b>{resultTitle(x)}</b>
+                <small>{family(x) ? family(x)!.members.length + ' 个示例' : displayName(x)}</small>
                 <ArrowUpRight size={16} />
               </div>
             </a>
@@ -412,7 +439,7 @@ function Gallery({ page }: { page: string }) {
             没有匹配的组件{' '}
             <button
               onClick={() => {
-                set(design ? sections[2] : '全部')
+                set('全部')
                 search('')
               }}
             >
@@ -433,7 +460,7 @@ function Gallery({ page }: { page: string }) {
 function App() {
   const [page, go] = useState(route)
   const item = findEntry(page)
-  const active = item ? (item.section === sections[2] ? 'design' : 'components') : page
+  const active = item ? 'components' : page
   useEffect(() => {
     const onHash = () => go(route())
     addEventListener('hashchange', onHash)
@@ -441,6 +468,8 @@ function App() {
   }, [])
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [item ? mainEntry(item).id : page])
+  useEffect(() => {
     document.title = (item?.title || links.find((l) => l[0] === page)?.[1] || '组件库') + ' · Zoooo UI'
   }, [page])
   return (
@@ -449,10 +478,10 @@ function App() {
       <main>
         <Suspense fallback={<p className="empty">加载中…</p>}>
           {item ? (
-            <Lab item={item} key={page} />
+            <Lab item={item} key={mainEntry(item).id} />
           ) : page === 'start' ? (
             <Start />
-          ) : ['components', 'design', 'home'].includes(page) ? (
+          ) : ['components', 'home'].includes(page) ? (
             <Gallery key={page} page={page} />
           ) : (
             <div className="empty">
