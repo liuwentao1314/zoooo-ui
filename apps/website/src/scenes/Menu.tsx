@@ -28,6 +28,7 @@ function LivingRoom({
   const [picker, open] = React.useState(false)
   const [mood, select] = React.useState(2)
   const assets = p.assets.sceneBase && p.assets.sceneBase + 'assets/'
+  const poster = p.assets.roomPoster
   const moods = p.en
     ? ['Slacking off', 'Deadline', 'Music', 'Sleepy']
     : ['偷偷摸鱼', '赶DDL', '自带BGM', '困到掉线']
@@ -36,12 +37,14 @@ function LivingRoom({
     let active = true
     const link = document.createElement('link')
     link.rel = 'stylesheet'
-    link.href = assets + 'home-scene-n6Cbli1i.css'
+    link.href = assets + (poster ? 'room-status.css' : 'home-scene-n6Cbli1i.css')
     document.head.append(link)
     const load = async () => {
-      const module = await import(/* @vite-ignore */ assets + 'home-scene-4qX-NS8s.js')
+      const entry = poster ? 'room-status.js' : 'home-scene-4qX-NS8s.js'
+      const module = await import(/* @vite-ignore */ assets + entry)
       if (!active) return
       const room: RoomControls = module.mountHomeScene(host.current!, {
+        poster,
         onState: (state: { error?: string; ready?: boolean }) => {
           if (active) {
             if (state.error) fail(true)
@@ -69,7 +72,7 @@ function LivingRoom({
       instance.current = null
       link.remove()
     }
-  }, [assets])
+  }, [assets, poster])
   React.useEffect(() => {
     instance.current?.setLocale(p.en ? 'en' : 'zh')
     instance.current?.setControlsVisible(!p.flag)
@@ -78,12 +81,13 @@ function LivingRoom({
   return (
     <>
       <div className="home-scene-host" ref={host} />
-      {assets && !ready && !failed && (
+      {poster && !ready && <img className="room-poster" src={poster} alt="" draggable={false} />}
+      {!poster && assets && !ready && !failed && (
         <div className="room-loading">
           <img src={p.assets['truck.png']} alt={p.en ? 'Loading room' : '正在加载客厅'} />
         </div>
       )}
-      {(!assets || failed) && (
+      {!poster && (!assets || failed) && (
         <div className="room-alt" style={{ backgroundImage: 'url(' + p.art + 'bay3.svg)' }}>
           {!p.flag && (
             <>

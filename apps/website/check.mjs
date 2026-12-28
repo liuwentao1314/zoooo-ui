@@ -14,7 +14,16 @@ const page = await browser.newPage({
   viewport: { width: 1366, height: 900 },
   permissions: ['clipboard-read', 'clipboard-write']
 })
-page.setDefaultTimeout(6500)
+const withPoster = process.env.ZUI_REQUIRE_POSTER === '1' || new URL(url).hostname.endsWith('.github.io')
+page.setDefaultTimeout(withPoster ? 30000 : 6500)
+if (withPoster) {
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname
+    if (/\.(glb|gltf|fbx|usdz)\b|\/fixtures\/|\/home-cast\/|\/home-sofa\/coral\/|\/home-scene-/.test(path)) {
+      problems.add('Unexpected scene request ' + path)
+    }
+  })
+}
 page.on('pageerror', (e) => problems.add(locationId + ' ' + e.message))
 page.on('console', (m) => {
   if (m.type() === 'error') problems.add(locationId + ' ' + m.text().slice(0, 180))
@@ -167,6 +176,27 @@ try {
   assert.deepEqual(tiles.sort(), directoryIds.sort())
   assert.equal(ids.length, 85)
   assert.equal(new Set(ids).size, ids.length)
+  if (withPoster) {
+    await go('home-layout')
+    const room = page.locator('.stage .home-scene-host')
+    const poster = room.locator('img.room-poster')
+    await poster.waitFor()
+    await poster.evaluate((image) => image.decode())
+    assert.deepEqual(await poster.evaluate((image) => [image.naturalWidth, image.naturalHeight]), [1748, 804])
+    assert.equal(await room.locator('canvas').count(), 0)
+    assert.equal(await page.locator('.stage .room-alt').count(), 0)
+    const teddy = room.locator('button[aria-label*=Teddy]')
+    await teddy.click()
+    await room.getByRole('button', { name: '更换状态' }).click()
+    await room.getByRole('button', { name: '赶DDL' }).click()
+    const selected = room.locator('button[aria-label="Teddy · 赶DDL"]')
+    await selected.waitFor({ state: 'attached' })
+    await room.getByRole('button', { name: '关闭状态选择' }).click()
+    await selected.waitFor()
+    await go('photo-wall-crop')
+    await page.frameLocator('.photo-editor').locator('.workspace').waitFor()
+    console.log('Verified room poster, interactive status picker and photo editor')
+  }
   for (const id of ids) {
     await go(id)
     const views = page.locator('.code-view button')

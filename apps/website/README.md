@@ -20,7 +20,7 @@
 | React Native | 原生控件的 TSX 示例 | TSX 语法检查 |
 | Flutter | Material 控件的 Dart 示例 | 供原生开发参考，未做设备验证 |
 
-在线画面由 React 渲染。登录、相册、侧边栏、派对等交互使用本地演示数据。在登录示例中输入 `654321` 通过本地验证，输入 `123456` 查看错误提示。公开演示使用独立的插画，复制的示例可引用站点的 `art/` 目录，也可以替换为自己的资源。原生参考展示主要元素和部分参数，未覆盖所有动效及业务流程。
+在线画面由 React 渲染。登录、相册、侧边栏、派对等交互使用本地演示数据。在登录示例中输入 `654321` 通过本地验证，输入 `123456` 查看错误提示。官网使用 Playground 的头像、插图、照片、字体和图标。客厅采用 1748 × 804 的静态图，头像、Teddy 状态轮盘、派对和手机入口可操作，访客不会下载角色、客厅模型或动作文件。照片墙和相框保留独立的交互。复制的示例仍使用可替换的轻量插图。原生参考展示主要元素和部分参数，未覆盖所有动效及业务流程。
 
 ## 本地开发
 
@@ -32,13 +32,17 @@ npm ci --registry=https://registry.npmjs.org/
 npm run dev -- --port 4180
 ```
 
-生成与验证发布版时运行以下命令。
+官网素材仅存放在 `gh-pages` 的 `art/demo/` 和 `art/preview.json`。它们供官网演示使用，不随 SDK 分发。第三方声明见 `art/demo/notices.txt` 和站点的 `licenses.txt`。
+
+在 GitHub 仓库中先执行 `git fetch origin gh-pages:refs/remotes/origin/gh-pages` 获取发布分支。也可以用 `ZUI_PAGES_ART` 指向已审核的素材目录，其中应有 `demo/` 和 `preview.json`。发布构建优先使用指定目录或仓库下的 `.local/website-pages-art/`，否则读取发布分支。它会校验文件、内容指纹和模型禁用规则，校验失败时停止。更新素材时先复核使用范围、文件差异和署名，再更新 `pages-art.mjs` 中的校验值。
 
 ```sh
-npm run build
-npm test
-npm run preview -- --port 4180
+npm run build:pages
+ZUI_PUBLIC_ONLY=1 ZUI_REQUIRE_POSTER=1 npm test
+ZUI_PUBLIC_ONLY=1 npm run preview -- --port 4180
 ```
+
+单独运行 `npm run build` 可生成使用内置插图的便携版。发布官网请使用 `npm run build:pages`。
 
 `npm test` 默认临时启动构建产物，验证路由、分组搜索、参数切换、登录状态、液态玻璃、场景交互、复制、快捷键、全屏、窄屏布局及代码生成。可通过 `SITE_URL=https://liuwentao1314.github.io/zoooo-ui/ npm test` 指向已部署的同一版本。
 

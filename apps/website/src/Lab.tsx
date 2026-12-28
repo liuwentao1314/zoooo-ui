@@ -647,20 +647,15 @@ export default function Lab({ item }: { item: Entry }) {
   const index = directory.indexOf(mainEntry(item))
   const prev = directory[index - 1],
     next = directory[index + 1]
-  const composedDemo = !usesPlayground(item)
   const note =
     usage && !full
       ? item.demo === 'Login'
         ? '由宿主提供发送、验证和关闭等回调。完整示例可体验本地模拟登录。'
         : '通过 kind 选择样式，回调中接入自己的操作。'
       : platform === 0
-        ? composedDemo
-          ? assets.sceneBase
-            ? '本机预览使用原版素材。示例代码使用公开插图，三维场景提供简化交互。'
-            : '组合示例使用公开插图和简化场景。'
-          : assets['portrait.png']
-            ? '本机预览使用 Playground 素材。示例代码使用公开素材，可自行替换。'
-            : '使用 @zoooo/react 0.1.0，代码包含当前参数。'
+        ? assets['portrait.png']
+          ? '预览使用 Playground 素材。复制的示例使用可替换的轻量插图。'
+          : '使用 @zoooo/react 0.1.0，代码包含当前参数。'
         : result.lang === 'typescript'
           ? '使用 @zoooo/ue 0.1.0，展示核心调用。界面预览由 React 渲染。'
           : result.lang === 'cpp'
@@ -688,7 +683,9 @@ export default function Lab({ item }: { item: Entry }) {
               用 <code>kind</code> 选择按钮类型。
             </>
           )}
-          {item.intro}
+          {item.id === 'home-layout' && assets.roomPoster
+            ? '客厅使用静态背景。点击头像查看名片，点击 Teddy 切换状态。'
+            : item.intro}
         </p>
         <Playground item={item} p={config} set={set} />
         <h2>
