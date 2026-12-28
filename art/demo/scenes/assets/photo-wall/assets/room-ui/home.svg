@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="70.7549" height="69.7373" viewBox="0 0 70.7549 69.7373" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Figma GLASS: depth 0.78299814, light -45 degrees at 0.40, refraction 0, dispersion 0, frost 0, splay 0. -->
+<defs>
+<g id="silhouette">
+<path d="M33.7439 21.2355C34.2421 21.2355 34.7252 21.4039 35.1162 21.7126L43.8118 28.5767C44.3213 28.9789 44.6188 29.5922 44.6189 30.2413C44.6189 31.3801 43.7218 32.307 42.5957 32.3584V35.1453C42.5957 36.5544 42.5976 37.6877 42.4781 38.5764C42.3557 39.487 42.0932 40.2535 41.4843 40.8624C40.8754 41.4713 40.1088 41.7338 39.1982 41.8563C38.5928 41.9376 37.874 41.9602 37.0317 41.9679V37.6744C37.0317 37.2156 37.0323 36.8204 37.0031 36.4978C36.9767 36.2066 36.922 35.918 36.7887 35.6423L36.7265 35.5247C36.5517 35.2219 36.3097 34.9644 36.0201 34.7709L35.8937 34.6919C35.583 34.5125 35.2534 34.4455 34.9206 34.4153C34.598 34.386 34.2027 34.3866 33.7439 34.3866C33.2852 34.3866 32.8899 34.386 32.5673 34.4153C32.2761 34.4417 31.9875 34.4963 31.7118 34.6296L31.5942 34.6919C31.2917 34.8666 31.0339 35.108 30.8405 35.3973L30.7614 35.5247C30.5821 35.8353 30.515 36.1649 30.4848 36.4978C30.4556 36.8204 30.4562 37.2156 30.4562 37.6744V41.9679C29.6139 41.9602 28.8951 41.9376 28.2897 41.8563C27.3791 41.7338 26.6125 41.4713 26.0036 40.8624C25.3947 40.2535 25.1322 39.4869 25.0098 38.5764C24.8903 37.6877 24.8922 36.5544 24.8922 35.1453V32.3584C23.7662 32.307 22.8689 31.3801 22.8689 30.2413C22.8691 29.5922 23.1666 28.9789 23.6761 28.5767L32.3707 21.7116C32.7618 21.4028 33.2457 21.2355 33.7439 21.2355Z" shape-rendering="crispEdges"/>
+</g>
+<mask id="lit-edge" maskUnits="userSpaceOnUse" x="-1" y="-1" width="102%" height="102%">
+<rect x="-1" y="-1" width="102%" height="102%" fill="white"/>
+<use href="#silhouette" fill="black" transform="translate(0.553663 0.553663)"/>
+</mask>
+<filter id="filter0_d_0_6" x="-9.53674e-07" y="4.76837e-07" width="70.7549" height="69.7373" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1.6335" dy="3.26699"/>
+<feGaussianBlur stdDeviation="12.2512"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_6"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect1_dropShadow_0_6" result="BackgroundImageFix"/>
+
+</filter>
+</defs>
+<use href="#silhouette" fill="white" fill-opacity=".8" filter="url(#filter0_d_0_6)"/>
+<use href="#silhouette" fill="white" fill-opacity=".8"/>
+<use href="#silhouette" fill="white" opacity="0.40" mask="url(#lit-edge)"/>
+</svg>

@@ -1,0 +1,23 @@
+/* Zoooo product colors, shared across themes, the workbench and embedded previews.
+   Keep opaque hex here. SVG, Canvas and the reference panel read these values. */
+:root {
+  --z-selected: #00BF6F;
+  --z-action: #0090FF;
+  --z-alert: #FF355D;
+
+  /* Translucent surfaces only. Keep strokes, icons and colored text opaque. */
+  --z-selected-tint: color-mix(in srgb, var(--z-selected) 12%, transparent);
+  --z-action-tint: color-mix(in srgb, var(--z-action) 9%, transparent);
+  --z-alert-tint: color-mix(in srgb, var(--z-alert) 6%, white);
+  /* Party room labels only · Figma 5473:1677 */
+  --party-waiting-bg: #6BF26E;
+  --party-waiting-text: #0B290C;
+  --party-playing-bg: #FDC651;
+  --party-playing-text: #2A1F08;
+  --party-created-bg: #74C7FF;
+  --party-created-text: #102A3D;
+  --party-invites-bg: #FFACD2;
+  --party-invites-text: #3B182A;
+
+  accent-color: var(--z-selected);
+}

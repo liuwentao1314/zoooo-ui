@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Photo Wall",
+  "short_name": "Photo Wall",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f5f5f6",
+  "theme_color": "#f5f5f6",
+  "icons": [
+    {"src":"assets/photo-wall-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"assets/photo-wall-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

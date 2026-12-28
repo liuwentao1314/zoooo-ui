@@ -1,0 +1,199 @@
+/* Figma 5450:919. The outer preview already scales the 874 × 402 canvas. */
+.stage:has(.scrolling-demo), .playground-photo .workspace {
+  --album-panel: 328px;
+  --album-heading: 60px;
+  --album-inset: 17px;
+  --album-gap: 12px;
+  --photo-panel-gap: 20px;
+  --ring-space: 4px;
+}
+/* Bringing a covered thumbnail into view should scroll only the drawer. */
+.stage:has(> .scrolling-demo:not([hidden])) { overflow:clip }
+.scrolling-demo.sidebar-dock-item {
+  width:min(var(--album-panel), var(--sidebar-room));
+  --album-inline-padding:calc(var(--album-inset) - var(--ring-space));
+}
+.scrolling-demo .scrolling-album-body {
+  padding-block:0;
+  grid-template-rows:calc(var(--album-heading) - var(--ring-space)) minmax(0,1fr);
+  gap:0;
+}
+.scrolling-demo .scrolling-album-header {
+  padding:var(--ring-space) var(--ring-space) 0;
+}
+.scrolling-demo.sidebar-dock-item .scrolling-photo-grid {
+  padding:var(--ring-space) var(--ring-space) 70px;
+  gap:var(--album-gap);
+}
+.scrolling-demo :is(.selection-ring-content,.album-print) {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.scrolling-demo .scrolling-photo-grid .album-print img { width:100%; height:100%; object-fit:cover }
+#close-sample-album, .album-preview-close {
+  position:absolute;
+  z-index:4;
+  top:calc(var(--stage-safe-block) + 8px);
+  left:var(--dock-inset);
+  border:0;
+  padding:0;
+  background:none;
+  border-radius:50%;
+}
+#close-sample-album img, .album-preview-close img { display:block }
+.scrolling-demo[data-dock-side=left] ~ #close-sample-album { left:auto; right:var(--dock-inset) }
+.playground-photo[data-flow=album] .scene-tools { top:calc(var(--ui-top) + 8px); z-index:5 }
+.playground-photo[data-flow=album] #room-back img { width:42px }
+
+.playground-photo .workspace .scene, .playground-photo .workspace #drawer {
+  --album-width:min(var(--album-panel), calc(100vw - var(--ui-left) - var(--ui-right) - 44px));
+}
+.playground-photo .workspace #drawer {
+  --u:1px;
+  --album-inline-padding:calc(var(--album-inset) - var(--ring-space));
+  container-type:inline-size;
+  corner-shape:superellipse(1.6);
+}
+.playground-photo #drawer .album-heading {
+  height:calc(var(--album-heading) - var(--ring-space));
+  padding:var(--ring-space) var(--album-inset) 0;
+}
+.playground-photo #drawer .album {
+  padding:var(--ring-space) var(--ring-space) calc(70 * var(--u));
+  gap:var(--album-gap);
+}
+.playground-photo #drawer .album-print img { display:block }
+.playground-photo #drawer .album-print { background:none }
+
+/* One flip surface and action bar for both documents. Only the reverse has paper. */
+.print-space {
+  container-type:size;
+  min-height:0;
+  display:grid;
+  place-items:center;
+}
+#print-turn {
+  position:relative;
+  width:min(var(--photo-width, 94cqw), calc(var(--photo-height, 94cqh) * var(--print-aspect, 1)), 640px);
+  aspect-ratio:var(--print-aspect, 1);
+  border:0;
+  padding:0;
+  background:transparent;
+  perspective:max(1000px, 220cqw);
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  cursor:grab;
+}
+#print-turn:active { cursor:grabbing }
+.print-sheet, .print-front, .print-back { position:absolute; inset:0; pointer-events:none }
+.print-front, .print-back { box-shadow:0 2px 4px #342c2217, 0 9px 20px -7px #342c222e }
+.print-front img { display:block; width:100%; height:100%; object-fit:contain }
+.print-back {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:clamp(10px,6cqh,28px);
+  border-radius:2px;
+  overflow:hidden;
+  text-align:center;
+  color:#1b1b20;
+  background:linear-gradient(120deg,#fffdf7,#f5efe3);
+}
+.print-back[hidden], #print-place:empty { display:none }
+#print-place { font-size:clamp(12px,5cqh,16px) }
+#print-date { color:#625c53; font-size:clamp(12px,4.4cqh,15px) }
+.print-tools {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(6px, 2.1cqw, 18px);
+}
+.print-tools button {
+  display:grid;
+  place-items:center;
+  width:48px;
+  aspect-ratio:1;
+  flex:0 1 48px;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgb(255 255 255 / 90%);
+}
+.print-tools button:active { scale:.96 }
+.print-tools button img { width:24px; height:24px }
+.album-preview-close { display:none }
+.album-toast.toast-preview-slot { z-index:10 }
+.album-save-failed {
+  width:24px;
+  height:24px;
+  background:var(--z-alert);
+  mask:url(assets/album/save-failed.svg) center / contain no-repeat;
+}
+
+/* Figma 5523:250: (60,86)–(466,340) on the 874 × 402 canvas. Keep the
+   photo centered within this area regardless of aspect ratio or controls. */
+:is(.album-detail-preview, .playground-photo[data-flow=album] #library-preview) .print-space {
+  position:absolute;
+  inset:66px 0 42px;
+  --photo-width:100cqw;
+  --photo-height:100cqh;
+}
+:is(.album-detail-preview, .playground-photo[data-flow=album] #library-preview) .print-tools {
+  position:absolute;
+  inset:auto 0 18px;
+  pointer-events:none;
+}
+:is(.album-detail-preview, .playground-photo[data-flow=album] #library-preview) .print-tools button {
+  pointer-events:auto;
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 8px #0002;
+}
+@container (min-width:691px) {
+  .scrolling-demo ~ .album-detail-preview {
+    inset-inline:var(--dock-inset) calc(var(--dock-inset) + var(--album-panel) + var(--photo-panel-gap));
+  }
+  .scrolling-demo[data-dock-side=left] ~ .album-detail-preview {
+    inset-inline:calc(var(--dock-inset) + var(--album-panel) + var(--photo-panel-gap)) var(--dock-inset);
+    --album-tools-offset:-9px;
+  }
+  .playground-photo[data-flow=album] #library-preview {
+    inset:var(--ui-top) calc(var(--album-width) + var(--album-right) + var(--photo-panel-gap)) var(--ui-bottom) var(--ui-left);
+  }
+  /* The toolbar is centered at x=272, 9px closer to the drawer than the photo. */
+  :is(.album-detail-preview, .playground-photo[data-flow=album] #library-preview) .print-tools {
+    translate:var(--album-tools-offset, 9px) 0;
+  }
+}
+@container (max-width:690px) {
+  .album-detail-preview .album-preview-close {
+    display:grid;
+    left:10px;
+    top:10px;
+  }
+  #close-sample-album:has(~ .album-detail-preview:not([hidden])) { display:none }
+  :is(.album-detail-preview, .playground-photo[data-flow=album] #library-preview) .print-space {
+    inset:60px 12px 20px;
+  }
+  .playground-photo[data-flow=album] #library-preview {
+    inset:var(--ui-top) var(--ui-right) var(--ui-bottom) var(--ui-left);
+    padding:12px;
+    border-radius:24px;
+    background:#191c27db;
+  }
+}
+.scrolling-demo.sidebar-dock-item .scrolling-add,
+.playground-photo #drawer.scrolling-album .scrolling-add {
+  --album-add-unit:min(1px, calc(100cqw / 328));
+  bottom:calc(var(--album-add-unit) * 18);
+}
+/* Let the flying print pass over its source in the adjacent drawer. */
+.playground-photo[data-flow=album] .scene { isolation:auto }
+.playground-photo[data-flow=album] #library-layer { z-index:auto }
+.playground-photo[data-flow=album] #library-preview { z-index:4 }

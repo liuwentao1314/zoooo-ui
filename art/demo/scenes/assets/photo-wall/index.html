@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    const photoWallParams = new URLSearchParams(location.search);
+    if (window.parent !== window && photoWallParams.has('embedded') && photoWallParams.get('view') === 'album') {
+      document.documentElement.classList.add('hosted', 'album-only');
+    }
+    if (window.parent !== window && ['wall', 'album', 'crop', 'wall-edit', 'print', 'frame-wheel'].includes(photoWallParams.get('playground'))) {
+      document.documentElement.classList.add('playground-photo');
+      document.documentElement.dataset.flow = photoWallParams.get('playground');
+      document.documentElement.dataset.previewLanguage = photoWallParams.get('lang') || 'en-US';
+    }
+  </script>
+  <script defer src="../../locales/interface.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f5f5f6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/photo-wall-192.png">
+  <link rel="stylesheet" href="../../review/colors.css">
+  <title>Photo Wall</title>
+  <link rel="stylesheet" href="styles.css?v=692f6b7894">
+  <link rel="stylesheet" href="album.css">
+  <link rel="preload" href="assets/playpen-sans-600-interact.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="data:,">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="scroll-port.js?v=44b42c9b3c"></script>
+  <script type="module" src="app.js?v=party-original-2"></script>
+<link rel="stylesheet" href="preview.css"></head>
+<body>
+  <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-album" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 3v18m3-6 2.5-3 1.8 2 1.7-1.5"/><circle cx="15.8" cy="8.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-flip" viewBox="0 0 24 24"><path d="M5 9c1-3 4-5 7-5 3.4 0 6.1 1.7 7.5 4.5M16 8.5h4v-4M19 15c-1 3-4 5-7 5-3.4 0-6.1-1.7-7.5-4.5M8 15.5H4v4"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="icon-rewind" viewBox="0 0 24 24"><path d="M4.5 9h9a6 6 0 0 1 0 12h-3M9 4.5 4.5 9l4.5 4.5" transform="translate(0 -1)"/></symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></g></symbol>
+    <symbol id="icon-wall" viewBox="0 0 24 24"><rect x="3" y="4.5" width="11" height="15" rx="2"/><rect x="17" y="7" width="4" height="10" rx="1.2"/></symbol>
+    <symbol id="icon-clear" viewBox="0 0 24 24"><path d="M3.5 6.5h17m-12 0v-2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2m-10 0 .9 12.6a1.8 1.8 0 0 0 1.8 1.7h7.6a1.8 1.8 0 0 0 1.8-1.7l.9-12.6M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <main class="app">
+    <div class="workspace" id="workspace">
+      <section class="scene" id="scene" aria-label="Attic room">
+        <div class="scene-tools">
+          <button id="room-back" class="close-control" type="button" aria-label="Back to room" hidden><img src="assets/album/close.svg" alt="" width="42" height="42"></button>
+          <button id="go-fullscreen" class="pill icon-button" type="button" aria-label="Full Screen" title="Full Screen" hidden><svg class="ui-icon" aria-hidden="true"><use href="#icon-fullscreen"/></svg></button>
+        </div>
+        <canvas id="room-canvas" aria-label="Attic room"></canvas>
+        <div class="room-utilities" id="room-utilities">
+          <div class="room-avatar" aria-hidden="true"><img src="assets/room-ui/avatar.png" alt=""></div>
+          <div class="room-actions">
+            <img src="assets/room-ui/wardrobe.svg" alt="">
+            <img src="assets/room-ui/music.svg" alt="">
+            <button id="open-library" type="button" aria-label="Open album" title="Album" aria-controls="drawer"><img src="assets/room-ui/album.svg" alt=""></button>
+            <img id="room-gear" src="assets/room-ui/settings.svg" alt="">
+            <span class="room-more" aria-hidden="true"></span>
+          </div>
+          <div class="room-shortcuts" aria-hidden="true">
+            <span class="home-chip"><img src="assets/room-ui/home.svg" alt=""></span>
+            <img class="room-camera" src="assets/room-ui/camera.svg" alt="">
+          </div>
+          <img class="room-phone" aria-hidden="true" src="assets/room-ui/phone.svg" alt="">
+        </div>
+        <svg class="wall-ink" id="wall-guide" aria-hidden="true">
+          <defs>
+            <mask id="wall-guide-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" stroke="none">
+              <rect width="100%" height="100%" fill="white"/>
+              <path id="wall-book-silhouette" fill="black"/>
+            </mask>
+          </defs>
+          <path id="wall-boundary" mask="url(#wall-guide-mask)"/>
+        </svg>
+        <img class="wall-ink" id="wall-lesson" src="assets/wall-gesture-chalk.png?v=pigeon-portrait" alt="Drag diagonally across a photo to frame part of it." draggable="false">
+        <div id="frames"></div>
+        <div id="library-layer" hidden>
+          <section id="library-preview" aria-label="Photo preview" hidden>
+            <div class="print-space"><button type="button" id="print-turn" aria-label="Show the back of the photo">
+              <span class="print-sheet">
+                <span class="print-front"><img alt="" draggable="false"></span>
+                <span class="print-back" lang="en" hidden><span id="print-place"></span><span id="print-date"></span></span>
+              </span>
+            </button></div>
+            <div class="print-tools"></div>
+          </section>
+        </div>
+        <div id="resize-handles" hidden>
+          <svg class="frame-selection" aria-hidden="true" focusable="false"><polygon fill="none" stroke="white" stroke-width="4" stroke-dasharray="26 8"></polygon></svg>
+          <button type="button" id="frame-remove" data-corner="nw" aria-label="Remove photo" aria-haspopup="dialog" aria-controls="remove-dialog"><img src="assets/album/close.svg" alt="" draggable="false"></button><i data-corner="ne"></i><i data-corner="se" role="slider" tabindex="0" aria-label="Frame size" aria-valuemax="100" aria-valuenow="100"></i><i data-corner="sw"></i>
+        </div>
+        <p id="scene-error" class="scene-error" hidden>Enable WebGL and reload to view the room.</p>
+        <button id="wall-target" type="button" aria-controls="drawer" aria-label="Photo Wall" hidden>
+          <span class="bubble" aria-hidden="true">
+            <span class="bubble-open"><img src="assets/wall-bubble-open.svg" alt="" draggable="false"></span>
+            <span class="bubble-small"><img src="assets/wall-bubble-small.svg" alt="" draggable="false"></span>
+            <span class="bubble-label">Open Photo Wall</span>
+          </span>
+        </button>
+        <div id="walk-stick" aria-hidden="true" hidden><i></i></div>
+        <div class="toast" id="toast" hidden>
+          <span id="toast-message" role="status"></span><button id="undo" type="button" hidden><svg class="ui-icon" aria-hidden="true"><use href="#icon-rewind"/></svg><span id="undo-label"></span></button>
+        </div>
+      </section>
+      <aside id="drawer" class="drawer" aria-labelledby="drawer-title" aria-hidden="true" inert></aside>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" multiple hidden>
+    <dialog id="crop-dialog" aria-labelledby="crop-title"></dialog>
+    <dialog id="remove-dialog" lang="en" aria-labelledby="remove-title"><scroll-port><div class="dialog-content">
+      <div class="remove-heading">
+        <span class="remove-symbol" aria-hidden="true"><img src="assets/remove-dialog-symbol.png" alt=""></span>
+        <button type="button" class="remove-close" data-action="dismiss-remove" aria-label="Close"></button>
+      </div>
+      <h2 id="remove-title" tabindex="-1" autofocus>Remove photo from wall?</h2>
+      <p id="remove-note" hidden>Photos already on your apartment wall stay there until you take them down.</p>
+      <div class="remove-choices">
+        <button type="button" data-action="dismiss-remove">Cancel</button>
+        <button type="button" data-action="remove">Remove</button>
+      </div>
+    </div></scroll-port></dialog>
+    <dialog id="fullscreen-guide" aria-labelledby="fullscreen-title" aria-describedby="fullscreen-steps"><scroll-port><div class="dialog-content">
+      <h2 id="fullscreen-title">Open in Full Screen</h2>
+      <p id="fullscreen-steps"></p>
+      <form method="dialog"><button class="primary" autofocus>Got It</button></form>
+    </div></scroll-port></dialog>
+  </main>
+</body>
+</html>

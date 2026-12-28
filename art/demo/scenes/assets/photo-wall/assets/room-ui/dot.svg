@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Figma GLASS: depth 0.66666675, light -45 degrees at 0.40, refraction 0, dispersion 0, frost 0, splay 0. -->
+<defs>
+<g id="silhouette">
+<circle cx="3" cy="3" r="3"/>
+</g>
+<mask id="lit-edge" maskUnits="userSpaceOnUse" x="-1" y="-1" width="102%" height="102%">
+<rect x="-1" y="-1" width="102%" height="102%" fill="white"/>
+<use href="#silhouette" fill="black" transform="translate(0.471405 0.471405)"/>
+</mask>
+</defs>
+<use href="#silhouette" fill="white" fill-opacity=".8"/>
+<use href="#silhouette" fill="white" opacity="0.40" mask="url(#lit-edge)"/>
+</svg>

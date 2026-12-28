@@ -1,0 +1,98 @@
+<svg id="zoooo-loader-still"
+     class="zoooo-loader"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="-8 -44 513.65 216"
+     fill="currentColor"
+     role="img"
+     aria-label="Zoooo">
+  <style>
+    .zoooo-loader .zoooo-loader__glyph,
+    .zoooo-loader .zoooo-loader__glyph > path {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .zoooo-loader .zoooo-loader__glyph {
+      --zoooo-step: 0;
+      --zoooo-lift: -26px;
+      animation: zoooo-loader-wave var(--zoooo-loader-period, 1.64s) ease-in-out infinite;
+      animation-delay: calc(820ms + var(--zoooo-step) * 100ms);
+    }
+
+    .zoooo-loader .zoooo-loader__glyph > path {
+      animation: zoooo-loader-enter 440ms ease-in-out both;
+      animation-delay: calc(60ms + var(--zoooo-step) * 75ms);
+    }
+
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(1) {
+      --zoooo-lift: -17px;
+    }
+
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(1) > path {
+      animation-name: zoooo-loader-enter-z;
+      animation-delay: 0ms;
+    }
+
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(2) { --zoooo-step: 1; }
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(3) { --zoooo-step: 2; }
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(4) { --zoooo-step: 3; }
+    .zoooo-loader .zoooo-loader__glyph:nth-of-type(5) { --zoooo-step: 4; }
+
+    @keyframes zoooo-loader-enter-z {
+      0% {
+        transform: translateY(38px) rotate(-7deg) scale(.64, .55);
+        animation-timing-function: cubic-bezier(.18, .76, .35, 1);
+      }
+      38% { transform: translateY(-23px) rotate(3deg) scale(1.02, 1.06); }
+      68% { transform: translateY(4px) rotate(-1deg) scale(1.02, .96); }
+      86% { transform: translateY(-3px); }
+      100% { transform: none; }
+    }
+
+    @keyframes zoooo-loader-enter {
+      0% {
+        opacity: 0;
+        transform: translateY(61px) scale(.27, .24);
+        animation-timing-function: cubic-bezier(.18, .76, .35, 1);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-25px) scale(.98, 1.08);
+      }
+      68% { transform: translateY(5px) scale(1.05, .93); }
+      86% { transform: translateY(-4px) scale(1, 1.015); }
+      100% { transform: none; }
+    }
+
+    @keyframes zoooo-loader-wave {
+      0%, 47%, 100% { transform: none; }
+      15% { transform: translateY(var(--zoooo-lift)) scale(.985, 1.045); }
+      33% { transform: translateY(2px) scale(1.025, .966); }
+    }
+
+    .zoooo-loader:target .zoooo-loader__glyph,
+    .zoooo-loader:target .zoooo-loader__glyph > path { animation: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .zoooo-loader .zoooo-loader__glyph,
+      .zoooo-loader .zoooo-loader__glyph > path { animation: none; }
+    }
+  </style>
+
+  <!-- The groups follow reading order. The inner paths retain the supplied geometry. -->
+  <g class="zoooo-loader__glyph">
+    <path d="M73.23,11.56L4.13,15.78C1.71,15.93-.14,18.02,0,20.44l1.06,17.28c.15,2.43,2.24,4.27,4.66,4.13l50.56-3.09L6.21,91.71c-3.75,3.96-5.68,9.3-5.35,14.74h0c.66,10.86,10.01,19.12,20.87,18.46l68.18-4.17c2.43-.15,4.27-2.24,4.13-4.66l-.53-8.64-.53-8.64c-.15-2.43-2.24-4.27-4.66-4.13l-51.96,3.18,51.67-54.63c3.57-3.78,5.42-8.87,5.1-14.06h0c-.63-10.36-9.54-18.24-19.9-17.6Z"/>
+  </g>
+  <g class="zoooo-loader__glyph">
+    <path d="M150.61,22.87c-25.87-.68-47.39,19.74-48.07,45.61-.68,25.87,19.74,47.39,45.61,48.07s47.39-19.74,48.07-45.61-19.74-47.39-45.61-48.07ZM148.83,90.66c-11.57-.3-20.7-9.93-20.4-21.49s9.93-20.7,21.49-20.4c11.57.3,20.7,9.93,20.4,21.49-.3,11.57-9.93,20.7-21.49,20.4Z"/>
+  </g>
+  <g class="zoooo-loader__glyph">
+    <path d="M251.88.02c-25.87-.68-47.39,19.74-48.07,45.61s19.74,47.39,45.61,48.07c25.87.68,47.39-19.74,48.07-45.61C298.17,22.21,277.74.69,251.88.02ZM250.1,67.8c-11.57-.3-20.7-9.93-20.4-21.49.3-11.57,9.93-20.7,21.49-20.4,11.57.3,20.7,9.93,20.4,21.49-.3,11.57-9.93,20.7-21.49,20.4Z"/>
+  </g>
+  <g class="zoooo-loader__glyph">
+    <path d="M349.57,32.51c-25.87-.68-47.39,19.74-48.07,45.61-.68,25.87,19.74,47.39,45.61,48.07s47.39-19.74,48.07-45.61c.68-25.87-19.74-47.39-45.61-48.07ZM347.79,100.3c-11.57-.3-20.7-9.93-20.4-21.49.3-11.57,9.93-20.7,21.49-20.4,11.57.3,20.7,9.93,20.4,21.49-.3,11.57-9.93,20.7-21.49,20.4Z"/>
+  </g>
+  <g class="zoooo-loader__glyph">
+    <path d="M452.02,19.48c-25.87-.68-47.39,19.74-48.07,45.61-.68,25.87,19.74,47.39,45.61,48.07s47.39-19.74,48.07-45.61c.68-25.87-19.74-47.39-45.61-48.07ZM450.25,87.26c-11.57-.3-20.7-9.93-20.4-21.49.3-11.57,9.93-20.7,21.49-20.4,11.57.3,20.7,9.93,20.4,21.49s-9.93,20.7-21.49,20.4Z"/>
+  </g>
+</svg>
